@@ -1,0 +1,255 @@
+<article
+  class="slide avoid20"
+  id="slide-20"
+  data-slide-root
+  data-slide-id="20"
+  data-chapter="Benefits, Risks &amp; Best Practices"
+>
+  <header class="avoid20__header">
+    <span class="avoid20__eyebrow">
+      CHAPTER 04 — BENEFITS, RISKS &amp; BEST PRACTICES
+    </span>
+
+    <h1>When Should We Avoid It?</h1>
+
+    <p>
+      Denormalization is not a universal solution
+      and can make some workloads more expensive.
+    </p>
+  </header>
+
+  <div class="avoid20__body">
+
+    <!-- Write-heavy workloads -->
+    <section class="avoid20__card">
+
+      <div class="avoid20__description">
+        <span class="avoid20__tag">01 — WRITE INTENSITY</span>
+
+        <h2>Write-Heavy Workloads</h2>
+
+        <p>
+          Frequently modified data can make maintaining
+          redundant copies more expensive than reading them.
+        </p>
+      </div>
+
+      <div class="avoid20__visual">
+
+        <div
+          class="avoid20__write-flow"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <div class="avoid20__source">
+            UPDATE Customers
+          </div>
+
+          <span class="avoid20__arrow">↓</span>
+
+          <div class="avoid20__copies">
+            <span>#1042</span>
+            <span>#1043</span>
+            <span>#1045</span>
+          </div>
+
+          <div class="avoid20__warning">
+            One change affects multiple copies
+          </div>
+        </div>
+
+      </div>
+
+      <div class="avoid20__recommendation-slot">
+        <div
+          class="avoid20__recommendation"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span>BETTER APPROACH</span>
+          <strong>Keep frequently updated facts normalized.</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Strict consistency -->
+    <section class="avoid20__card">
+
+      <div class="avoid20__description">
+        <span class="avoid20__tag">02 — CONSISTENCY</span>
+
+        <h2>Strict Consistency Requirements</h2>
+
+        <p>
+          Avoid redundant mutable values when the system
+          cannot reliably keep them synchronized.
+        </p>
+      </div>
+
+      <div class="avoid20__visual">
+
+        <div
+          class="avoid20__consistency"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <div class="avoid20__value-card">
+            <span>AUTHORITATIVE VALUE</span>
+            <strong>$120</strong>
+          </div>
+
+          <span class="avoid20__mismatch">≠</span>
+
+          <div class="avoid20__value-card avoid20__stale">
+            <span>OUTDATED COPY</span>
+            <strong>$100</strong>
+          </div>
+
+          <div class="avoid20__warning">
+            Conflicting financial information
+          </div>
+        </div>
+
+      </div>
+
+      <div class="avoid20__recommendation-slot">
+        <div
+          class="avoid20__recommendation"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>BETTER APPROACH</span>
+          <strong>Use authoritative data or atomic updates.</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Changing access patterns -->
+    <section class="avoid20__card">
+
+      <div class="avoid20__description">
+        <span class="avoid20__tag">03 — FLEXIBILITY</span>
+
+        <h2>Unpredictable Access Patterns</h2>
+
+        <p>
+          A structure optimized for one query may become
+          unsuitable when application requirements change.
+        </p>
+      </div>
+
+      <div class="avoid20__visual">
+
+        <div
+          class="avoid20__queries"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <div class="avoid20__query">
+            <span>QUERY A</span>
+            <strong>Orders by customer</strong>
+            <b class="avoid20__good">✓</b>
+          </div>
+
+          <div class="avoid20__query">
+            <span>QUERY B</span>
+            <strong>Sales by product</strong>
+            <b>?</b>
+          </div>
+
+          <div class="avoid20__query">
+            <span>QUERY C</span>
+            <strong>Payments by status</strong>
+            <b>?</b>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="avoid20__recommendation-slot">
+        <div
+          class="avoid20__recommendation"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span>BETTER APPROACH</span>
+          <strong>Keep a flexible schema until patterns stabilize.</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Premature optimization -->
+    <section class="avoid20__card">
+
+      <div class="avoid20__description">
+        <span class="avoid20__tag">04 — OPTIMIZATION</span>
+
+        <h2>No Proven Performance Problem</h2>
+
+        <p>
+          Introducing redundancy without measuring
+          the existing system adds unnecessary complexity.
+        </p>
+      </div>
+
+      <div class="avoid20__visual">
+
+        <div
+          class="avoid20__checklist"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <div>
+            <span>01</span>
+            Inspect the execution plan
+          </div>
+
+          <div>
+            <span>02</span>
+            Review indexes and query design
+          </div>
+
+          <div>
+            <span>03</span>
+            Measure the actual bottleneck
+          </div>
+        </div>
+
+      </div>
+
+      <div class="avoid20__recommendation-slot">
+        <div
+          class="avoid20__recommendation"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <span>BETTER APPROACH</span>
+          <strong>Optimize existing queries before changing the schema.</strong>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="avoid20__footer">
+
+    <div
+      class="avoid20__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <span>ENGINEERING PRINCIPLE</span>
+
+      <strong>
+        Do not introduce redundancy unless its benefits
+        justify its complexity.
+      </strong>
+    </div>
+
+  </footer>
+
+</article>

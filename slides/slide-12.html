@@ -1,0 +1,261 @@
+<article
+  class="slide agg12"
+  id="slide-12"
+  data-slide-root
+  data-slide-id="12"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="agg12__header">
+    <span class="agg12__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+
+    <h1>Precomputed Aggregates</h1>
+
+    <p>
+      Store calculated results instead of repeating
+      the same calculations for every request.
+    </p>
+  </header>
+
+  <!-- Engine-managed state markers -->
+  <span class="agg12__marker--calculate" data-step="1"></span>
+  <span class="agg12__marker--store" data-step="2"></span>
+  <span class="agg12__marker--update" data-step="3"></span>
+
+  <div class="agg12__body">
+
+    <!-- Source data -->
+    <section class="agg12__panel agg12__source">
+
+      <div class="agg12__panel-heading">
+        <span class="agg12__tag">SOURCE DATA</span>
+        <h2>Customer Orders</h2>
+        <p>Ali · Customer #1</p>
+      </div>
+
+      <table class="agg12__table">
+        <thead>
+          <tr>
+            <th>order_id</th>
+            <th>customer_id</th>
+            <th>total_amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1042</td>
+            <td>1</td>
+            <td>$120.00</td>
+          </tr>
+
+          <tr>
+            <td>1043</td>
+            <td>1</td>
+            <td>$80.00</td>
+          </tr>
+
+          <tr>
+            <td>1045</td>
+            <td>1</td>
+            <td>$50.00</td>
+          </tr>
+
+          <tr class="agg12__new-order">
+            <td>1047</td>
+            <td>1</td>
+            <td>$40.00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="agg12__source-status">
+        <span class="agg12__initial-status">
+          3 existing orders
+        </span>
+
+        <span class="agg12__updated-status">
+          +1 new order · $40.00
+        </span>
+      </div>
+
+      <div class="agg12__sql-slot">
+        <div
+          class="agg12__sql"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="agg12__sql-label">
+            AGGREGATE QUERY
+          </span>
+
+          <pre><code><b>SELECT</b> COUNT(*) AS order_count,
+       SUM(total_amount) AS total_spent
+<b>FROM</b> Order_Totals
+<b>WHERE</b> customer_id = 1;</code></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Calculation pipeline -->
+    <section class="agg12__calculation">
+
+      <div
+        class="agg12__calculation-content"
+        data-step="1"
+        data-animation="fade-in"
+      >
+        <span class="agg12__calculation-title">
+          CALCULATE
+        </span>
+
+        <span class="agg12__flow-arrow" aria-hidden="true">
+          →
+        </span>
+
+        <div class="agg12__function">
+          <code>COUNT()</code>
+
+          <strong class="agg12__old-value">3</strong>
+          <strong class="agg12__new-value">4</strong>
+        </div>
+
+        <div class="agg12__function">
+          <code>SUM()</code>
+
+          <strong class="agg12__old-value">$250</strong>
+          <strong class="agg12__new-value">$290</strong>
+        </div>
+
+        <span class="agg12__flow-arrow" aria-hidden="true">
+          →
+        </span>
+      </div>
+
+    </section>
+
+    <!-- Stored aggregate -->
+    <section class="agg12__panel agg12__summary">
+
+      <div class="agg12__panel-heading">
+        <span class="agg12__tag">PRECOMPUTED DATA</span>
+        <h2>Customer_Stats</h2>
+        <p>Stored summary for frequent reads</p>
+      </div>
+
+      <div class="agg12__stats">
+
+        <div class="agg12__placeholder">
+          <span>Σ</span>
+          <p>Calculate once.<br />Reuse the result.</p>
+        </div>
+
+        <div
+          class="agg12__stored"
+          data-step="2"
+          data-animation="slide-up"
+        >
+          <div class="agg12__customer">
+            <span>customer_id: 1</span>
+            <strong>Ali</strong>
+          </div>
+
+          <div class="agg12__metrics">
+
+            <div class="agg12__metric">
+              <span>ORDER COUNT</span>
+
+              <strong class="agg12__old-value">3</strong>
+              <strong class="agg12__new-value">4</strong>
+
+              <code>order_count</code>
+            </div>
+
+            <div class="agg12__metric">
+              <span>TOTAL SPENT</span>
+
+              <strong class="agg12__old-value">$250</strong>
+              <strong class="agg12__new-value">$290</strong>
+
+              <code>total_spent</code>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="agg12__sql-slot">
+        <div
+          class="agg12__sql"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="agg12__sql-label">
+            SIMPLIFIED READ QUERY
+          </span>
+
+          <pre><code><b>SELECT</b> order_count, total_spent
+<b>FROM</b> Customer_Stats
+<b>WHERE</b> customer_id = 1;</code></pre>
+        </div>
+      </div>
+
+      <div class="agg12__update-slot">
+        <div
+          class="agg12__update"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <code>order_count + 1</code>
+          <code>total_spent + 40</code>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="agg12__footer">
+
+    <div class="agg12__explanation">
+      <p class="agg12__message--initial">
+        Frequent requests may repeat the same aggregate calculations.
+      </p>
+
+      <p class="agg12__message--calculate">
+        COUNT and SUM calculate the result from existing order totals.
+      </p>
+
+      <p class="agg12__message--store">
+        Future reads can retrieve the stored summary directly.
+      </p>
+
+      <p class="agg12__message--update">
+        When a new order arrives, the stored summary must be maintained.
+      </p>
+    </div>
+
+    <div class="agg12__conclusion-slot">
+      <div
+        class="agg12__conclusion"
+        data-step="4"
+        data-animation="fade-in"
+      >
+        <div>
+          <span class="agg12__benefit">BENEFIT</span>
+          <strong>Less Repeated Computation</strong>
+        </div>
+
+        <div>
+          <span class="agg12__cost">TRADE-OFF</span>
+          <strong>Additional Aggregate Maintenance</strong>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

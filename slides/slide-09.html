@@ -1,0 +1,177 @@
+<article
+  class="slide trade09"
+  id="slide-09"
+  data-slide-root
+  data-slide-id="09"
+  data-chapter="Understanding Normalization &amp; Denormalization"
+>
+  <header class="trade09__header">
+    <span class="trade09__eyebrow">
+      CHAPTER 02 — DATABASE FUNDAMENTALS
+    </span>
+
+    <h1>The Performance Trade-off</h1>
+
+    <p>
+      A well-organized database is not always the fastest
+      structure for every workload.
+    </p>
+  </header>
+
+  <div class="trade09__body">
+
+    <!-- Data Integrity -->
+    <section class="trade09__panel trade09__panel--integrity">
+
+      <div class="trade09__panel-heading">
+        <span class="trade09__category">STRUCTURAL BENEFIT</span>
+        <h2>Data Integrity</h2>
+        <p>Keep independent facts in one authoritative place.</p>
+      </div>
+
+      <div class="trade09__visual">
+
+        <div class="trade09__customer">
+          <span class="trade09__table-name">Customers</span>
+
+          <div class="trade09__record">
+            <code>customer_id: 1</code>
+            <strong>Ali</strong>
+          </div>
+
+          <span class="trade09__source-label">
+            Single source of truth
+          </span>
+        </div>
+
+        <div class="trade09__connections" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="trade09__orders">
+          <div>Order #1042</div>
+          <div>Order #1043</div>
+          <div>Order #1045</div>
+        </div>
+
+      </div>
+
+      <div class="trade09__details-slot">
+        <ul
+          class="trade09__details"
+          data-step="1"
+          data-animation="slide-up"
+        >
+          <li>
+            <span class="trade09__symbol">✓</span>
+            Less unnecessary redundancy
+          </li>
+          <li>
+            <span class="trade09__symbol">✓</span>
+            Fewer copies to keep consistent
+          </li>
+          <li>
+            <span class="trade09__symbol">✓</span>
+            Simpler updates to customer facts
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Trade-off indicator -->
+    <div class="trade09__center">
+      <span class="trade09__center-line"></span>
+
+      <div class="trade09__balance">
+        <span class="trade09__balance-icon">↔</span>
+        <span>TRADE-OFF</span>
+      </div>
+
+      <span class="trade09__center-line"></span>
+    </div>
+
+    <!-- Query Performance -->
+    <section class="trade09__panel trade09__panel--performance">
+
+      <div class="trade09__panel-heading">
+        <span class="trade09__category">POTENTIAL QUERY COST</span>
+        <h2>Query Performance</h2>
+        <p>Combine related facts when they are needed.</p>
+      </div>
+
+      <div class="trade09__visual">
+
+        <div class="trade09__sources">
+          <div>Customers</div>
+          <div>Orders</div>
+          <div>Products</div>
+        </div>
+
+        <div class="trade09__join-slot">
+          <span class="trade09__join-line"></span>
+          <span class="trade09__join-badge">JOIN</span>
+          <span class="trade09__join-line"></span>
+        </div>
+
+        <div class="trade09__result">
+          <span class="trade09__table-name">Query Result</span>
+
+          <div class="trade09__result-record">
+            <span>#1042</span>
+            <strong>Ali</strong>
+            <span>Headphones</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trade09__details-slot">
+        <ul
+          class="trade09__details"
+          data-step="2"
+          data-animation="slide-up"
+        >
+          <li>
+            <span class="trade09__symbol">+</span>
+            Multiple related tables
+          </li>
+          <li>
+            <span class="trade09__symbol">+</span>
+            Potentially more query processing
+          </li>
+          <li>
+            <span class="trade09__symbol">+</span>
+            Cost depends on workload and indexes
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="trade09__footer">
+    <div
+      class="trade09__conclusion"
+      data-step="3"
+      data-animation="fade-in"
+    >
+      <div class="trade09__conclusion-text">
+        <span>THE KEY QUESTION</span>
+
+        <p>
+          What if we intentionally store redundant data
+          to simplify frequent reads?
+        </p>
+      </div>
+
+      <span class="trade09__next-icon" aria-hidden="true">
+        →
+      </span>
+    </div>
+  </footer>
+
+</article>

@@ -1,0 +1,255 @@
+<article
+  class="slide nf08"
+  id="slide-08"
+  data-slide-root
+  data-slide-id="08"
+  data-chapter="Understanding Normalization &amp; Denormalization"
+>
+  <header class="nf08__header">
+    <span class="nf08__eyebrow">
+      CHAPTER 02 — DATABASE FUNDAMENTALS
+    </span>
+
+    <h1>Normalization Forms</h1>
+
+    <p>
+      Three levels of organizing relational data.
+    </p>
+  </header>
+
+  <div class="nf08__body">
+
+    <!-- 1NF -->
+    <article class="nf08__row nf08__row--first">
+
+      <div class="nf08__identity">
+        <span class="nf08__number">01</span>
+        <h2>1NF</h2>
+        <span>First Normal Form</span>
+      </div>
+
+      <div class="nf08__definition">
+        <h3>Atomic Values</h3>
+        <p>One value per cell. No repeating groups.</p>
+      </div>
+
+      <div
+        class="nf08__example"
+        data-step="1"
+        data-animation="fade-in"
+      >
+        <div class="nf08__before">
+          <span class="nf08__label">BEFORE</span>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>products</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1042</td>
+                <td class="nf08__problem">
+                  Headphones, Mouse
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="nf08__arrow" aria-hidden="true">
+          →
+        </div>
+
+        <div class="nf08__after">
+          <span class="nf08__label">AFTER</span>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>product</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1042</td>
+                <td>Headphones</td>
+              </tr>
+              <tr>
+                <td>1042</td>
+                <td>Mouse</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 2NF -->
+    <article class="nf08__row nf08__row--second">
+
+      <div class="nf08__identity">
+        <span class="nf08__number">02</span>
+        <h2>2NF</h2>
+        <span>Second Normal Form</span>
+      </div>
+
+      <div class="nf08__definition">
+        <h3>No Partial Dependencies</h3>
+        <p>
+          In 1NF, every non-key attribute must depend
+          on the entire candidate key.
+        </p>
+      </div>
+
+      <div
+        class="nf08__example"
+        data-step="2"
+        data-animation="fade-in"
+      >
+        <div class="nf08__before">
+          <span class="nf08__label">BEFORE</span>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>product_id</th>
+                <th>name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nf08__key">1042</td>
+                <td class="nf08__key">301</td>
+                <td class="nf08__problem">
+                  Headphones
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="nf08__dependency">
+            product_id → name
+          </div>
+        </div>
+
+        <div class="nf08__arrow" aria-hidden="true">
+          →
+        </div>
+
+        <div class="nf08__after">
+          <span class="nf08__label">AFTER</span>
+
+          <div class="nf08__relations">
+            <div class="nf08__relation">
+              <strong>Order_Items</strong>
+              <code>order_id, product_id</code>
+            </div>
+
+            <div class="nf08__relation">
+              <strong>Products</strong>
+              <code>product_id, name</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 3NF -->
+    <article class="nf08__row nf08__row--third">
+
+      <div class="nf08__identity">
+        <span class="nf08__number">03</span>
+        <h2>3NF</h2>
+        <span>Third Normal Form</span>
+      </div>
+
+      <div class="nf08__definition">
+        <h3>No Transitive Dependencies</h3>
+        <p>
+          In 2NF, non-key attributes should not
+          depend on other non-key attributes.
+        </p>
+      </div>
+
+      <div
+        class="nf08__example"
+        data-step="3"
+        data-animation="fade-in"
+      >
+        <div class="nf08__before">
+          <span class="nf08__label">BEFORE</span>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>customer_id</th>
+                <th>name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nf08__key">1042</td>
+                <td>1</td>
+                <td class="nf08__problem">Ali</td>
+              </tr>
+              <tr>
+                <td class="nf08__key">1044</td>
+                <td>2</td>
+                <td class="nf08__problem">Sahel</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="nf08__dependency">
+            order_id → customer_id → name
+          </div>
+        </div>
+
+        <div class="nf08__arrow" aria-hidden="true">
+          →
+        </div>
+
+        <div class="nf08__after">
+          <span class="nf08__label">AFTER</span>
+
+          <div class="nf08__relations">
+            <div class="nf08__relation">
+              <strong>Orders</strong>
+              <code>order_id, customer_id</code>
+            </div>
+
+            <div class="nf08__relation">
+              <strong>Customers</strong>
+              <code>customer_id, name</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+
+  <footer class="nf08__footer">
+    <div
+      class="nf08__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <span class="nf08__check">✓</span>
+      <p>
+        Each normal form addresses a different
+        source of unnecessary redundancy.
+      </p>
+    </div>
+  </footer>
+
+</article>

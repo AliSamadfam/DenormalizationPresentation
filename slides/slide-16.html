@@ -1,0 +1,236 @@
+<article
+  class="slide cache16"
+  id="slide-16"
+  data-slide-root
+  data-slide-id="16"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="cache16__header">
+    <span class="cache16__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+
+    <h1>Denormalization vs. Caching</h1>
+
+    <p>
+      Two different approaches to reducing the cost of frequent reads.
+    </p>
+  </header>
+
+  <!-- Engine-managed state markers -->
+  <span class="cache16__marker s1" data-step="1"></span>
+  <span class="cache16__marker s2" data-step="2"></span>
+  <span class="cache16__marker s3" data-step="3"></span>
+  <span class="cache16__marker s4" data-step="4"></span>
+
+  <div class="cache16__body">
+
+    <!-- Denormalization -->
+    <section class="cache16__panel cache16__denormalization">
+
+      <header class="cache16__panel-header">
+        <span class="cache16__tag">DATABASE STRUCTURE</span>
+        <h2>Denormalization</h2>
+        <p>Optimize how data is stored.</p>
+      </header>
+
+      <div class="cache16__pipeline">
+
+        <div class="cache16__application">
+          <span>APPLICATION</span>
+          <strong>Get Order #1042</strong>
+        </div>
+
+        <div class="cache16__connector">
+          <span>SQL query</span>
+          <b>↓</b>
+        </div>
+
+        <div class="cache16__database">
+          <span class="cache16__node-label">DATABASE</span>
+          <h3>Denormalized Orders</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>customer_id</th>
+                <th class="cache16__duplicate">customer_name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1042</td>
+                <td>1</td>
+                <td class="cache16__duplicate">Ali</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cache16__connector">
+          <b>↓</b>
+        </div>
+
+        <div class="cache16__result">
+          <span>RESPONSE</span>
+          <strong>#1042 · Ali</strong>
+        </div>
+
+      </div>
+
+      <div class="cache16__note-slot">
+        <div
+          class="cache16__note"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <strong>Direct database read</strong>
+          <p>
+            The duplicated customer name avoids an additional JOIN.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Comparison divider -->
+    <div class="cache16__middle">
+      <span></span>
+      <strong>VS</strong>
+      <span></span>
+    </div>
+
+    <!-- Caching -->
+    <section class="cache16__panel cache16__caching">
+
+      <header class="cache16__panel-header">
+        <span class="cache16__tag">DATA ACCESS LAYER</span>
+        <h2>Caching</h2>
+        <p>Reuse a previously retrieved result.</p>
+      </header>
+
+      <div class="cache16__pipeline">
+
+        <div class="cache16__application">
+          <span>APPLICATION</span>
+          <strong>Get Order #1042</strong>
+        </div>
+
+        <div class="cache16__connector">
+          <span>Lookup cache key</span>
+          <b>↓</b>
+        </div>
+
+        <div class="cache16__cache">
+
+          <div class="cache16__cache-heading">
+            <h3>Cache</h3>
+
+            <span class="cache16__state cache16__idle">
+              READY
+            </span>
+
+            <span class="cache16__state cache16__miss">
+              CACHE MISS
+            </span>
+
+            <span class="cache16__state cache16__hit">
+              CACHE HIT
+            </span>
+          </div>
+
+          <div class="cache16__cache-content">
+            <code>order:1042</code>
+
+            <strong class="cache16__empty">
+              Not cached
+            </strong>
+
+            <strong class="cache16__filled">
+              #1042 · Ali
+            </strong>
+          </div>
+        </div>
+
+        <div class="cache16__connector cache16__db-path">
+          <span class="cache16__lookup">
+            Query database and populate cache
+          </span>
+          <span class="cache16__skip">
+            Database access avoided
+          </span>
+          <b>↓</b>
+        </div>
+
+        <div class="cache16__original-db">
+          <span class="cache16__node-label">DATABASE</span>
+
+          <div class="cache16__tables">
+            <span>Orders</span>
+            <strong>JOIN</strong>
+            <span>Customers</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cache16__note-slot">
+
+        <div
+          class="cache16__note cache16__note-miss"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <strong>First request — Cache Miss</strong>
+          <p>
+            Read from the database, then cache the result.
+          </p>
+        </div>
+
+        <div
+          class="cache16__note cache16__note-hit"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <strong>Next request — Cache Hit</strong>
+          <p>
+            Return the cached result without querying the database.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="cache16__footer">
+
+    <div
+      class="cache16__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div>
+        <span class="cache16__purple">DENORMALIZATION</span>
+        <strong>Stored Database Redundancy</strong>
+        <p>Requires consistency maintenance.</p>
+      </div>
+
+      <div>
+        <span class="cache16__cyan">CACHING</span>
+        <strong>Reusable Data Copies</strong>
+        <p>Requires expiration or invalidation policies.</p>
+      </div>
+
+      <div>
+        <span class="cache16__green">TOGETHER</span>
+        <strong>Complementary Techniques</strong>
+        <p>They can be used in the same system.</p>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

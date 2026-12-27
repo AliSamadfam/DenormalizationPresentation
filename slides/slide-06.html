@@ -1,0 +1,126 @@
+<article
+  class="slide"
+  id="slide-06"
+  data-slide-root
+  data-slide-id="06"
+  data-chapter="Understanding Normalization &amp; Denormalization"
+>
+  <header class="normalize06__header">
+    <p class="normalize06__chapter">CHAPTER 02 — UNDERSTANDING NORMALIZATION &amp; DENORMALIZATION</p>
+    <h1 class="slide-heading">Why Do We Normalize?</h1>
+    <p class="normalize06__subtitle">Organize data to reduce unnecessary redundancy and improve integrity.</p>
+  </header>
+
+  <section class="normalize06__comparison" aria-label="Before and after normalization">
+    <section class="normalize06__before" aria-labelledby="normalize06-before-title">
+      <h2 id="normalize06-before-title">Before Normalization</h2>
+      <div class="normalize06__source-wrap">
+        <table class="database-table normalize06__table normalize06__source-table" data-animation="stagger">
+          <caption>Customer_Orders</caption>
+          <thead>
+            <tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">customer_name</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1042</td><td>1</td>
+              <td class="normalize06__name-cell"><span>Ali</span><small class="normalize06__repeat-count">×3</small><span class="normalize06__name-marker" data-step="1" data-animation="highlight" aria-hidden="true"></span></td>
+            </tr>
+            <tr>
+              <td>1043</td><td>1</td>
+              <td class="normalize06__name-cell"><span>Ali</span><small class="normalize06__repeat-count">×3</small><span class="normalize06__name-marker" data-step="1" data-animation="highlight" aria-hidden="true"></span></td>
+            </tr>
+            <tr>
+              <td>1044</td><td>2</td>
+              <td class="normalize06__name-cell"><span>Sahel</span><small class="normalize06__repeat-count">×2</small><span class="normalize06__name-marker" data-step="1" data-animation="highlight" aria-hidden="true"></span></td>
+            </tr>
+            <tr>
+              <td>1045</td><td>1</td>
+              <td class="normalize06__name-cell"><span>Ali</span><small class="normalize06__repeat-count">×3</small><span class="normalize06__name-marker" data-step="1" data-animation="highlight" aria-hidden="true"></span></td>
+            </tr>
+            <tr>
+              <td>1046</td><td>2</td>
+              <td class="normalize06__name-cell"><span>Sahel</span><small class="normalize06__repeat-count">×2</small><span class="normalize06__name-marker" data-step="1" data-animation="highlight" aria-hidden="true"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="normalize06__source-meta">
+          <span class="normalize06__order-count">5 Orders</span>
+          <span class="normalize06__before-metric" data-step="1" data-animation="fade-in">5 stored names · 2 distinct customers</span>
+          <span class="normalize06__before-compare" data-step="3" data-animation="fade-in">Before: 5 stored customer-name values</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="normalize06__transform" aria-label="Normalize">
+      <div class="normalize06__arrow" data-step="2" data-animation="draw-line" aria-hidden="true">
+        <svg viewBox="0 0 120 36" role="img" aria-label="Arrow from before to after">
+          <path d="M 4 18 H 106 M 94 6 L 106 18 L 94 30" pathLength="1" />
+        </svg>
+        <span>Normalize</span>
+      </div>
+    </div>
+
+    <section class="normalize06__after" aria-labelledby="normalize06-after-title">
+      <h2 id="normalize06-after-title">After Normalization</h2>
+      <div class="normalize06__destination">
+        <p class="normalize06__placeholder">A better structure?</p>
+        <div class="normalize06__customers" data-step="2" data-animation="fade-in">
+          <table class="database-table normalize06__table normalize06__destination-table">
+            <caption>Customers</caption>
+            <thead>
+              <tr><th scope="col"><span class="normalize06__pk">customer_id <b>PK</b></span></th><th scope="col">customer_name</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="normalize06__pk">1</td><td>Ali</td></tr>
+              <tr><td class="normalize06__pk">2</td><td>Sahel</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="normalize06__relationship" data-step="2" data-animation="fade-in" aria-label="One-to-many relationship">
+          <span class="normalize06__relationship-line" aria-hidden="true"></span>
+          <span class="normalize06__cardinality">1:N</span>
+        </div>
+        <div class="normalize06__orders" data-step="2" data-animation="slide-up">
+          <table class="database-table normalize06__table normalize06__destination-table">
+            <caption>Orders</caption>
+            <thead>
+              <tr><th scope="col">order_id <b class="normalize06__pk-badge">PK</b></th><th scope="col">customer_id <b class="normalize06__fk-badge">FK</b></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="normalize06__pk">1042</td><td class="normalize06__fk">1</td></tr>
+              <tr><td class="normalize06__pk">1043</td><td class="normalize06__fk">1</td></tr>
+              <tr><td class="normalize06__pk">1044</td><td class="normalize06__fk">2</td></tr>
+              <tr><td class="normalize06__pk">1045</td><td class="normalize06__fk">1</td></tr>
+              <tr><td class="normalize06__pk">1046</td><td class="normalize06__fk">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="normalize06__after-meta">
+        <span class="normalize06__after-metric" data-step="3" data-animation="fade-in">After: 2 stored customer-name values</span>
+      </div>
+    </section>
+  </section>
+
+  <footer class="normalize06__footer">
+    <div class="normalize06__explanation" aria-live="polite">
+      <p data-step="1" data-animation="fade-in">The same customer information is stored repeatedly.</p>
+      <p data-step="2" data-animation="fade-in">Separate customer information from order information.</p>
+      <p data-step="3" data-animation="fade-in">Store each customer fact in one authoritative place.</p>
+    </div>
+    <ul class="normalize06__benefits" data-animation="stagger" aria-label="Benefits">
+      <li data-step="3" data-animation="fade-in">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="17" height="19" rx="2"/><path d="M12 10h15v16H12"/></svg>
+        <span>Reduced Redundancy</span>
+      </li>
+      <li data-step="3" data-animation="fade-in">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.5 11.5-11 14C9.5 26.5 5 22 5 15V7z"/><path d="m11 16 3.5 3.5L21 13"/></svg>
+        <span>Improved Data Integrity</span>
+      </li>
+      <li data-step="3" data-animation="fade-in">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m22 4 6 6L12 26l-7 2 2-7z"/><path d="m18 8 6 6"/></svg>
+        <span>Easier Maintenance</span>
+      </li>
+    </ul>
+  </footer>
+</article>

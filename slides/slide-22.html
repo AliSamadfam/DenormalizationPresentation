@@ -1,0 +1,258 @@
+<article
+  class="slide sync22"
+  id="slide-22"
+  data-slide-root
+  data-slide-id="22"
+  data-chapter="Benefits, Risks &amp; Best Practices"
+>
+  <header class="sync22__header">
+    <span class="sync22__eyebrow">
+      CHAPTER 04 — BENEFITS, RISKS &amp; BEST PRACTICES
+    </span>
+
+    <h1>Keeping Data Consistent</h1>
+
+    <p>
+      Every redundant value needs a reliable maintenance strategy.
+    </p>
+  </header>
+
+  <div class="sync22__body">
+
+    <!-- Central source -->
+    <div class="sync22__source">
+      <div>
+        <span class="sync22__tag">AUTHORITATIVE SOURCE</span>
+        <h2>Customers</h2>
+      </div>
+
+      <div class="sync22__source-record">
+        <code>customer_id: 1</code>
+
+        <div class="sync22__change">
+          <span>Ali</span>
+          <b>→</b>
+          <strong>Ali Reza</strong>
+        </div>
+      </div>
+
+      <div class="sync22__source-note">
+        One logical change.
+        <br />
+        Multiple copies to maintain.
+      </div>
+    </div>
+
+    <div class="sync22__methods">
+
+      <!-- Database triggers -->
+      <section class="sync22__card">
+
+        <div class="sync22__card-heading">
+          <span class="sync22__number">01</span>
+          <span class="sync22__category">DATABASE LEVEL</span>
+        </div>
+
+        <h2>Database Triggers</h2>
+
+        <p>
+          Automatically maintain related values
+          when source records change.
+        </p>
+
+        <div class="sync22__visual-slot">
+
+          <div
+            class="sync22__flow"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <div class="sync22__node">
+              <code>UPDATE Customers</code>
+            </div>
+
+            <span class="sync22__arrow">↓</span>
+
+            <div class="sync22__node sync22__handler">
+              <strong>AFTER UPDATE</strong>
+              <small>Database trigger</small>
+            </div>
+
+            <span class="sync22__arrow">↓</span>
+
+            <div class="sync22__node sync22__destination">
+              <code>UPDATE Orders</code>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sync22__details-slot">
+          <div
+            class="sync22__details"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <div class="sync22__benefit">
+              <b>+</b>
+              Centralized database-side enforcement
+            </div>
+
+            <div class="sync22__risk">
+              <b>−</b>
+              Hidden logic and additional write cost
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Application transactions -->
+      <section class="sync22__card">
+
+        <div class="sync22__card-heading">
+          <span class="sync22__number">02</span>
+          <span class="sync22__category">APPLICATION LEVEL</span>
+        </div>
+
+        <h2>Atomic Transactions</h2>
+
+        <p>
+          Update the authoritative record and its
+          dependent copies in one transaction.
+        </p>
+
+        <div class="sync22__visual-slot">
+
+          <div
+            class="sync22__transaction"
+            data-step="2"
+            data-animation="fade-in"
+          >
+            <span class="sync22__transaction-label">
+              SINGLE TRANSACTION
+            </span>
+
+            <pre><code><b>BEGIN</b>;
+<b>UPDATE</b> Customers <b>SET</b> customer_name = 'Ali Reza'
+<b>WHERE</b> customer_id = 1;
+<b>UPDATE</b> Orders <b>SET</b> customer_name = 'Ali Reza'
+<b>WHERE</b> customer_id = 1;
+<b>COMMIT</b>;</code></pre>
+          </div>
+
+        </div>
+
+        <div class="sync22__details-slot">
+          <div
+            class="sync22__details"
+            data-step="2"
+            data-animation="fade-in"
+          >
+            <div class="sync22__benefit">
+              <b>+</b>
+              Changes succeed or fail together
+            </div>
+
+            <div class="sync22__risk">
+              <b>−</b>
+              Every relevant write path must follow the rule
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Asynchronous maintenance -->
+      <section class="sync22__card">
+
+        <div class="sync22__card-heading">
+          <span class="sync22__number">03</span>
+          <span class="sync22__category">ASYNCHRONOUS</span>
+        </div>
+
+        <h2>Background Updates</h2>
+
+        <p>
+          Propagate committed changes through
+          events, workers, or scheduled refreshes.
+        </p>
+
+        <div class="sync22__visual-slot">
+
+          <div
+            class="sync22__flow"
+            data-step="3"
+            data-animation="fade-in"
+          >
+            <div class="sync22__node">
+              <strong>Committed Change</strong>
+            </div>
+
+            <span class="sync22__arrow">↓</span>
+
+            <div class="sync22__node sync22__event">
+              <strong>Durable Event / CDC</strong>
+              <small>Customer #1 updated</small>
+            </div>
+
+            <span class="sync22__arrow">↓</span>
+
+            <div class="sync22__node sync22__destination">
+              <strong>Background Worker</strong>
+              <small>Synchronize affected orders</small>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sync22__details-slot">
+          <div
+            class="sync22__details"
+            data-step="3"
+            data-animation="fade-in"
+          >
+            <div class="sync22__benefit">
+              <b>+</b>
+              Moves some work off the foreground write path
+            </div>
+
+            <div class="sync22__risk">
+              <b>−</b>
+              Temporary staleness and recovery complexity
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <footer class="sync22__footer">
+
+    <div
+      class="sync22__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="sync22__principle">
+        <span>CONSISTENCY CHECKLIST</span>
+
+        <strong>
+          Define how every redundant value is maintained.
+        </strong>
+      </div>
+
+      <div class="sync22__checklist">
+        <span>✓ Source of truth</span>
+        <span>✓ Update rules</span>
+        <span>✓ Failure recovery</span>
+        <span>✓ Reconciliation</span>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

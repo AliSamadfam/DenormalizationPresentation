@@ -1,0 +1,239 @@
+<article
+  class="slide choose17"
+  id="slide-17"
+  data-slide-root
+  data-slide-id="17"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="choose17__header">
+    <span class="choose17__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+
+    <h1>Choosing the Right Technique</h1>
+
+    <p>
+      Match the denormalization strategy to the actual workload.
+    </p>
+  </header>
+
+  <div class="choose17__body">
+
+    <div class="choose17__columns">
+      <span>WORKLOAD PATTERN</span>
+      <span>RECOMMENDED TECHNIQUE</span>
+      <span>MAIN TRADE-OFF</span>
+    </div>
+
+    <div class="choose17__matrix">
+
+      <!-- Data Duplication -->
+      <div class="choose17__row">
+
+        <div class="choose17__scenario">
+          <span class="choose17__number">01</span>
+
+          <div>
+            <h3>Repeated Attribute Lookups</h3>
+            <p>Display customer names with orders.</p>
+          </div>
+        </div>
+
+        <div
+          class="choose17__technique"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="choose17__arrow">→</span>
+
+          <div>
+            <strong>Data Duplication</strong>
+            <code>Orders.customer_name</code>
+          </div>
+        </div>
+
+        <div
+          class="choose17__risk"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <strong>Synchronization</strong>
+          <p>Keep repeated attributes consistent.</p>
+        </div>
+
+      </div>
+
+      <!-- Precomputed Aggregates -->
+      <div class="choose17__row">
+
+        <div class="choose17__scenario">
+          <span class="choose17__number">02</span>
+
+          <div>
+            <h3>Repeated Calculations</h3>
+            <p>Display customer purchase totals.</p>
+          </div>
+        </div>
+
+        <div
+          class="choose17__technique"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="choose17__arrow">→</span>
+
+          <div>
+            <strong>Precomputed Aggregates</strong>
+            <code>Customer_Stats.total_spent</code>
+          </div>
+        </div>
+
+        <div
+          class="choose17__risk"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <strong>Aggregate Maintenance</strong>
+          <p>Update totals when source data changes.</p>
+        </div>
+
+      </div>
+
+      <!-- Materialized Views -->
+      <div class="choose17__row">
+
+        <div class="choose17__scenario">
+          <span class="choose17__number">03</span>
+
+          <div>
+            <h3>Expensive Recurring Reports</h3>
+            <p>Reuse a customer sales report.</p>
+          </div>
+        </div>
+
+        <div
+          class="choose17__technique"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="choose17__arrow">→</span>
+
+          <div>
+            <strong>Materialized Views</strong>
+            <code>customer_sales</code>
+          </div>
+        </div>
+
+        <div
+          class="choose17__risk"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <strong>Refresh Cost &amp; Freshness</strong>
+          <p>Stored results require maintenance.</p>
+        </div>
+
+      </div>
+
+      <!-- Data Embedding -->
+      <div class="choose17__row">
+
+        <div class="choose17__scenario">
+          <span class="choose17__number">04</span>
+
+          <div>
+            <h3>Related Document Reads</h3>
+            <p>Retrieve an order and its details together.</p>
+          </div>
+        </div>
+
+        <div
+          class="choose17__technique"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="choose17__arrow">→</span>
+
+          <div>
+            <strong>Data Embedding</strong>
+            <code>order.customer.name</code>
+          </div>
+        </div>
+
+        <div
+          class="choose17__risk"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <strong>Document Growth</strong>
+          <p>Manage size and repeated mutable data.</p>
+        </div>
+
+      </div>
+
+      <!-- Star Schema -->
+      <div class="choose17__row">
+
+        <div class="choose17__scenario">
+          <span class="choose17__number">05</span>
+
+          <div>
+            <h3>Analytical Workloads</h3>
+            <p>Analyze revenue by category and date.</p>
+          </div>
+        </div>
+
+        <div
+          class="choose17__technique"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="choose17__arrow">→</span>
+
+          <div>
+            <strong>Star Schema</strong>
+            <code>Fact_Sales + Dimensions</code>
+          </div>
+        </div>
+
+        <div
+          class="choose17__risk"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <strong>Warehouse Maintenance</strong>
+          <p>Manage ETL and dimension changes.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="choose17__footer">
+
+    <div
+      class="choose17__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="choose17__principle">
+        <span>KEY PRINCIPLE</span>
+
+        <strong>
+          Start with the access pattern, not the technique.
+        </strong>
+      </div>
+
+      <div class="choose17__criteria">
+        <span>Read Frequency</span>
+        <span>Update Frequency</span>
+        <span>Freshness</span>
+        <span>Maintenance Cost</span>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

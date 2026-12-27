@@ -1,0 +1,587 @@
+/* Slide 22: reserved for future scoped styling. */
+/* Slide 22 — Keeping Data Consistent */
+
+#slide-22 {
+  --cyan: #22d3ee;
+  --purple: #a78bfa;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --text: #f1f5f9;
+  --secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #334155;
+  --surface: #111827;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 28px);
+  gap: clamp(8px, 1.2vh, 18px);
+}
+
+#slide-22,
+#slide-22 * {
+  box-sizing: border-box;
+}
+
+#slide-22 [hidden] {
+  display: none !important;
+}
+
+/* Header */
+
+#slide-22 .sync22__header {
+  grid-row: 1;
+  min-width: 0;
+}
+
+#slide-22 .sync22__eyebrow {
+  color: var(--cyan);
+  font-size: clamp(10px, .8vw, 14px);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+#slide-22 h1 {
+  margin: 5px 0;
+  color: var(--text);
+  font-size: clamp(28px, 2.8vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+#slide-22 p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.05vw, 19px);
+  line-height: 1.35;
+}
+
+/* Main layout */
+
+#slide-22 .sync22__body {
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(8px, 1.1vh, 15px);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Authoritative source */
+
+#slide-22 .sync22__source {
+  display: grid;
+  grid-template-columns:
+    minmax(0, .8fr)
+    minmax(0, 1.4fr)
+    minmax(0, .8fr);
+
+  align-items: center;
+  gap: 14px;
+  padding: clamp(9px, 1vw, 18px);
+
+  background: rgba(34, 211, 238, .045);
+  border: 1px solid rgba(34, 211, 238, .3);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+}
+
+#slide-22 .sync22__tag {
+  color: var(--cyan);
+  font-size: clamp(9px, .75vw, 13px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+#slide-22 .sync22__source h2 {
+  margin: 3px 0 0;
+  color: var(--text);
+  font-size: clamp(20px, 2vw, 34px);
+  line-height: 1.1;
+}
+
+#slide-22 .sync22__source-record {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#slide-22 .sync22__source-record code {
+  color: var(--muted);
+  font: clamp(10px, .9vw, 16px) monospace;
+}
+
+#slide-22 .sync22__change {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(15px, 1.5vw, 27px);
+}
+
+#slide-22 .sync22__change > span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+#slide-22 .sync22__change b {
+  color: var(--cyan);
+}
+
+#slide-22 .sync22__change strong {
+  color: var(--green);
+}
+
+#slide-22 .sync22__source-note {
+  color: var(--secondary);
+  font-size: clamp(11px, .95vw, 17px);
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* Maintenance methods */
+
+#slide-22 .sync22__methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+  min-width: 0;
+  min-height: 0;
+}
+
+#slide-22 .sync22__card {
+  --accent: var(--cyan);
+
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 1.1vw, 20px);
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 9px;
+}
+
+#slide-22 .sync22__card:nth-child(2) {
+  --accent: var(--green);
+}
+
+#slide-22 .sync22__card:nth-child(3) {
+  --accent: var(--purple);
+}
+
+#slide-22 .sync22__card-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#slide-22 .sync22__number {
+  color: var(--accent);
+  font: 700 clamp(12px, 1.2vw, 21px) monospace;
+}
+
+#slide-22 .sync22__category {
+  color: var(--muted);
+  font-size: clamp(8px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+#slide-22 .sync22__card h2 {
+  margin: 2px 0;
+  color: var(--text);
+  font-size: clamp(19px, 1.85vw, 33px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+#slide-22 .sync22__card > p {
+  font-size: clamp(11px, .95vw, 17px);
+}
+
+/* Reserved visual area */
+
+#slide-22 .sync22__visual-slot {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+#slide-22 .sync22__flow {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#slide-22 .sync22__node {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: clamp(6px, .8vw, 13px);
+
+  color: var(--secondary);
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+#slide-22 .sync22__node code {
+  color: var(--cyan);
+  font: 600 clamp(11px, .95vw, 17px) monospace;
+  overflow-wrap: anywhere;
+}
+
+#slide-22 .sync22__node strong {
+  color: var(--accent);
+  font-size: clamp(12px, 1.05vw, 19px);
+  line-height: 1.2;
+}
+
+#slide-22 .sync22__node small {
+  color: var(--muted);
+  font-size: clamp(9px, .8vw, 14px);
+  line-height: 1.25;
+}
+
+#slide-22 .sync22__handler {
+  border-color: rgba(34, 211, 238, .3);
+  background: rgba(34, 211, 238, .05);
+}
+
+#slide-22 .sync22__destination,
+#slide-22 .sync22__event {
+  border-color: rgba(167, 139, 250, .3);
+  background: rgba(167, 139, 250, .05);
+}
+
+#slide-22 .sync22__destination code,
+#slide-22 .sync22__destination strong {
+  color: var(--purple);
+}
+
+#slide-22 .sync22__arrow {
+  color: var(--accent);
+  font-size: clamp(16px, 1.7vw, 28px);
+  line-height: 1;
+  text-align: center;
+}
+
+/* Transaction example */
+
+#slide-22 .sync22__transaction {
+  min-width: 0;
+  padding: clamp(8px, .85vw, 14px);
+  background: #0b1120;
+  border: 1px solid rgba(52, 211, 153, .3);
+  border-radius: 7px;
+}
+
+#slide-22 .sync22__transaction-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--green);
+  font-size: clamp(9px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+#slide-22 pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: clamp(10px, .85vw, 15px)/1.35 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#slide-22 pre code {
+  padding: 0;
+  background: transparent;
+  font: inherit;
+}
+
+#slide-22 pre b {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+/* Benefits and risks */
+
+#slide-22 .sync22__details-slot {
+  min-height: clamp(52px, 9vh, 85px);
+}
+
+#slide-22 .sync22__details {
+  display: grid;
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+
+#slide-22 .sync22__details > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: clamp(10px, .9vw, 16px);
+  line-height: 1.3;
+}
+
+#slide-22 .sync22__details b {
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+#slide-22 .sync22__benefit {
+  color: var(--green);
+}
+
+#slide-22 .sync22__risk {
+  color: var(--amber);
+}
+
+/* Conclusion */
+
+#slide-22 .sync22__footer {
+  grid-row: 3;
+  min-height: clamp(58px, 9vh, 95px);
+}
+
+#slide-22 .sync22__conclusion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: clamp(8px, 1vw, 16px);
+
+  background: rgba(34, 211, 238, .045);
+  border: 1px solid rgba(34, 211, 238, .25);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+}
+
+#slide-22 .sync22__principle {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#slide-22 .sync22__principle span {
+  color: var(--cyan);
+  font-size: clamp(9px, .75vw, 13px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+#slide-22 .sync22__principle strong {
+  color: var(--text);
+  font-size: clamp(14px, 1.35vw, 24px);
+  line-height: 1.25;
+}
+
+#slide-22 .sync22__checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+#slide-22 .sync22__checklist span {
+  padding: 5px 7px;
+  color: var(--green);
+  background: rgba(52, 211, 153, .04);
+  border: 1px solid rgba(52, 211, 153, .2);
+  border-radius: 5px;
+  font-size: clamp(10px, .9vw, 16px);
+}
+
+/* Compact presentation resolution */
+
+@media (max-height: 800px) {
+  #slide-22 {
+    padding: 10px 14px;
+    gap: 7px;
+  }
+
+  #slide-22 .sync22__body {
+    gap: 7px;
+  }
+
+  #slide-22 .sync22__source {
+    padding: 7px 10px;
+  }
+
+  #slide-22 .sync22__card {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  #slide-22 .sync22__node {
+    padding: 5px 7px;
+  }
+
+  #slide-22 .sync22__arrow {
+    font-size: 17px;
+  }
+
+  #slide-22 .sync22__transaction {
+    padding: 6px 8px;
+  }
+
+  #slide-22 pre {
+    font-size: clamp(10px, .8vw, 13px);
+    line-height: 1.25;
+  }
+
+  #slide-22 .sync22__details-slot {
+    min-height: 50px;
+  }
+
+  #slide-22 .sync22__details {
+    gap: 4px;
+    padding-top: 5px;
+  }
+
+  #slide-22 .sync22__footer {
+    min-height: 56px;
+  }
+
+  #slide-22 .sync22__conclusion {
+    padding: 7px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #slide-22 * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Slide 22 — Horizontal maintenance methods */
+
+#slide-22 .sync22__source {
+  padding: 5px 10px;
+}
+
+#slide-22 .sync22__source-record {
+  padding: 6px 9px;
+}
+
+#slide-22 .sync22__methods {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#slide-22 .sync22__card {
+  grid-template-columns:
+    minmax(0, .85fr)
+    minmax(0, 1.7fr)
+    minmax(0, .95fr);
+
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 12px;
+  padding: 6px 9px;
+
+  border-top: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+
+#slide-22 .sync22__card-heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#slide-22 .sync22__card h2 {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 25px);
+}
+
+#slide-22 .sync22__card > p {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: start;
+  line-height: 1.2;
+}
+
+#slide-22 .sync22__visual-slot {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: stretch;
+}
+
+#slide-22 .sync22__details-slot {
+  grid-column: 3;
+  grid-row: 1 / 4;
+  min-height: 0;
+  align-self: center;
+}
+
+#slide-22 .sync22__flow {
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 4px;
+}
+
+#slide-22 .sync22__node {
+  padding: 5px;
+  min-width: 0;
+  gap: 3px;
+}
+
+#slide-22 .sync22__arrow {
+  transform: rotate(-90deg);
+}
+
+#slide-22 .sync22__details {
+  border-top: none;
+  border-left: 1px solid var(--border);
+  padding: 0 0 0 9px;
+  gap: 6px;
+}
+
+#slide-22 .sync22__details > div {
+  line-height: 1.2;
+}
+
+#slide-22 .sync22__transaction {
+  padding: 5px 7px;
+}
+
+#slide-22 .sync22__transaction-label {
+  margin-bottom: 3px;
+}
+
+#slide-22 pre {
+  font-size: clamp(10px, .85vw, 14px);
+  line-height: 1.2;
+}
+
+#slide-22 .sync22__footer {
+  min-height: 55px;
+}

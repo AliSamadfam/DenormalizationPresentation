@@ -1,0 +1,104 @@
+/* Presentation-wide design tokens. Keep shared visual values centralized here. */
+:root {
+  color-scheme: dark;
+
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-surface-elevated: #1e293b;
+  --color-border: #334155;
+  --color-accent: #22d3ee;
+  --color-accent-secondary: #a78bfa;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-surface-hover: #243548;
+  --color-surface-disabled: #172131;
+  --color-surface-code: #080e19;
+  --color-muted-strong: #64748b;
+  --color-accent-hover: #67e8f9;
+  --color-accent-soft: rgb(34 211 238 / 8%);
+  --color-accent-subtle: rgb(34 211 238 / 12%);
+  --color-accent-progress: rgb(34 211 238 / 24%);
+  --color-accent-border: rgb(34 211 238 / 34%);
+  --color-accent-outline: rgb(34 211 238 / 50%);
+  --color-secondary-soft: rgb(167 139 250 / 10%);
+  --color-secondary-border: rgb(167 139 250 / 45%);
+  --color-secondary-outline: rgb(167 139 250 / 55%);
+  --color-backdrop: rgb(3 7 18 / 82%);
+  --color-card-hover: #152234;
+  --color-preview-line: #475569;
+  --color-preview-block: #334155;
+  --color-completed-border: #16899b;
+  --color-slide-border: rgb(51 65 85 / 72%);
+  --color-slide-sheen: rgb(30 41 59 / 46%);
+  --color-slide-halo: rgb(30 41 59 / 24%);
+
+  /* Compatibility aliases used by existing presentation controllers. */
+  --color-progress-completed: var(--color-accent);
+  --color-progress-current: var(--color-accent);
+  --color-progress-upcoming: var(--color-border);
+
+  --font-family-base: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-code: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  --font-size-hero: clamp(2.5rem, 3.75vw, 4.5rem);
+  --font-size-slide-title: clamp(2rem, 2.5vw, 3rem);
+  --font-size-section: clamp(1.5rem, 1.7vw, 2rem);
+  --font-size-body: clamp(1.125rem, 1.25vw, 1.5rem);
+  --font-size-secondary: clamp(1rem, 1.05vw, 1.25rem);
+  --font-size-code: clamp(1rem, 1.05vw, 1.25rem);
+  --font-size-diagram: clamp(0.9375rem, 0.95vw, 1.125rem);
+  --font-size-meta: clamp(0.875rem, 0.85vw, 1rem);
+  --font-size-base: 1rem;
+  --line-height-base: 1.55;
+  --line-height-heading: 1.12;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-unit: var(--space-4);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --shadow-dialog: 0 1.5rem 4rem rgb(0 0 0 / 38%);
+  --shadow-slide: 0 1.25rem 3.5rem rgb(0 0 0 / 18%);
+  --focus-ring: 0 0 0 3px var(--color-background), 0 0 0 5px var(--color-accent);
+
+  --header-height: 4.5rem;
+  --footer-height: 4rem;
+  --progress-height: 6.5rem;
+  --content-max-width: 88rem;
+  --stage-gutter: clamp(1rem, 3vw, 3rem);
+  --slide-padding: clamp(1rem, 3.5vw, 3.5rem);
+  --slide-gap: clamp(0.75rem, 2vh, 1.5rem);
+  --card-padding: clamp(0.75rem, 1.5vw, 1.5rem);
+
+  --animation-duration-fast: 150ms;
+  --animation-duration-standard: 300ms;
+  --animation-duration-slow: 500ms;
+  --animation-duration-diagram: 800ms;
+  --animation-stagger-delay: 80ms;
+  --animation-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --animation-easing-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}

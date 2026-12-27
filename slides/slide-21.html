@@ -1,0 +1,318 @@
+<article
+  class="slide costs21"
+  id="slide-21"
+  data-slide-root
+  data-slide-id="21"
+  data-chapter="Benefits, Risks &amp; Best Practices"
+>
+  <header class="costs21__header">
+    <span class="costs21__eyebrow">
+      CHAPTER 04 — BENEFITS, RISKS &amp; BEST PRACTICES
+    </span>
+
+    <h1>The Hidden Costs</h1>
+
+    <p>
+      Faster reads can shift additional work and complexity
+      to other parts of the database system.
+    </p>
+  </header>
+
+  <div class="costs21__body">
+
+    <!-- Storage overhead -->
+    <section class="costs21__row">
+
+      <div class="costs21__description">
+        <span class="costs21__number">01</span>
+
+        <div>
+          <h2>Storage Overhead</h2>
+
+          <p>
+            Redundant attributes and stored results
+            require additional storage.
+          </p>
+        </div>
+      </div>
+
+      <div class="costs21__visual-slot">
+
+        <div
+          class="costs21__storage"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <div class="costs21__storage-group">
+            <span>NORMALIZED</span>
+
+            <div class="costs21__blocks">
+              <i class="costs21__original"></i>
+              <i class="costs21__original"></i>
+            </div>
+          </div>
+
+          <div class="costs21__storage-group">
+            <span>DENORMALIZED</span>
+
+            <div class="costs21__blocks">
+              <i class="costs21__original"></i>
+              <i class="costs21__original"></i>
+              <i class="costs21__duplicate"></i>
+              <i class="costs21__duplicate"></i>
+              <i class="costs21__duplicate"></i>
+              <i class="costs21__duplicate"></i>
+              <i class="costs21__duplicate"></i>
+            </div>
+          </div>
+
+          <div class="costs21__legend">
+            <span>
+              <i class="costs21__original"></i>
+              Original
+            </span>
+
+            <span>
+              <i class="costs21__duplicate"></i>
+              Duplicated
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="costs21__impact-slot">
+
+        <div
+          class="costs21__impact"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <strong>2 → 7</strong>
+
+          <span>Stored customer-name values</span>
+
+          <small>Two customers and five orders</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Write amplification -->
+    <section class="costs21__row">
+
+      <div class="costs21__description">
+        <span class="costs21__number">02</span>
+
+        <div>
+          <h2>Write Amplification</h2>
+
+          <p>
+            A single logical change may require
+            updates to several stored records.
+          </p>
+        </div>
+      </div>
+
+      <div class="costs21__visual-slot">
+
+        <div
+          class="costs21__write-flow"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <div class="costs21__update-source">
+            <span>Customers</span>
+            <strong>Ali → Ali Reza</strong>
+          </div>
+
+          <span class="costs21__arrow">→</span>
+
+          <div class="costs21__affected">
+            <div>Order #1042</div>
+            <div>Order #1043</div>
+            <div>Order #1045</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="costs21__impact-slot">
+
+        <div
+          class="costs21__impact"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <strong>1 → 4</strong>
+
+          <span>Logical rows updated</span>
+
+          <small>One original and three copies</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Maintenance complexity -->
+    <section class="costs21__row">
+
+      <div class="costs21__description">
+        <span class="costs21__number">03</span>
+
+        <div>
+          <h2>Maintenance Complexity</h2>
+
+          <p>
+            Derived data requires additional logic
+            to remain correct when source data changes.
+          </p>
+        </div>
+      </div>
+
+      <div class="costs21__visual-slot">
+
+        <div
+          class="costs21__maintenance"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <div class="costs21__operations">
+            <span>INSERT</span>
+            <span>UPDATE</span>
+            <span>DELETE</span>
+          </div>
+
+          <span class="costs21__arrow">→</span>
+
+          <div class="costs21__handler">
+            <strong>Maintenance Logic</strong>
+            <small>Validate and synchronize</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="costs21__impact-slot">
+
+        <div
+          class="costs21__impact"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <strong class="costs21__text-metric">
+            More Logic
+          </strong>
+
+          <span>Additional maintenance paths</span>
+
+          <small>Testing, monitoring, and recovery</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Freshness and consistency -->
+    <section class="costs21__row">
+
+      <div class="costs21__description">
+        <span class="costs21__number">04</span>
+
+        <div>
+          <h2>Stale Data Risk</h2>
+
+          <p>
+            Asynchronously maintained copies may temporarily
+            disagree with their source.
+          </p>
+        </div>
+      </div>
+
+      <div class="costs21__visual-slot">
+
+        <div
+          class="costs21__freshness"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <div class="costs21__timeline">
+
+            <div class="costs21__timeline-point">
+              <span>10:00</span>
+              <i></i>
+              <small>Last refresh</small>
+            </div>
+
+            <div class="costs21__timeline-point costs21__changed">
+              <span>10:02</span>
+              <i></i>
+              <small>Data changes</small>
+            </div>
+
+            <div class="costs21__timeline-point costs21__refreshed">
+              <span>10:05</span>
+              <i></i>
+              <small>Next refresh</small>
+            </div>
+
+          </div>
+
+          <div class="costs21__stale-window">
+            <span></span>
+            <strong>Stale data window</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="costs21__impact-slot">
+
+        <div
+          class="costs21__impact"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <strong>3 min</strong>
+
+          <span>Illustrative freshness delay</span>
+
+          <small>For this scheduled refresh example</small>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="costs21__footer">
+
+    <div
+      class="costs21__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="costs21__gain">
+        <span>READ-SIDE BENEFIT</span>
+        <strong>Potentially Faster Queries</strong>
+      </div>
+
+      <div class="costs21__balance">
+        ↔
+      </div>
+
+      <div class="costs21__expense">
+        <span>SYSTEM-WIDE COST</span>
+
+        <strong>
+          Storage + Updates + Maintenance + Freshness Risk
+        </strong>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

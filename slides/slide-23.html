@@ -1,0 +1,288 @@
+<article
+  class="slide consistency23"
+  id="slide-23"
+  data-slide-root
+  data-slide-id="23"
+  data-chapter="Benefits, Risks &amp; Best Practices"
+>
+  <header class="consistency23__header">
+    <span class="consistency23__eyebrow">
+      CHAPTER 04 — BENEFITS, RISKS &amp; BEST PRACTICES
+    </span>
+
+    <h1>Strong vs. Eventual Consistency</h1>
+
+    <p>
+      When must redundant data reflect the latest committed change?
+    </p>
+  </header>
+
+  <div class="consistency23__body">
+
+    <!-- Timeline headings -->
+    <div class="consistency23__timeline-heading">
+      <span>CONSISTENCY MODEL</span>
+      <span>BEFORE UPDATE</span>
+      <span>AFTER COMMIT</span>
+      <span>LATER</span>
+    </div>
+
+    <!-- Strong consistency -->
+    <section class="consistency23__row consistency23__strong">
+
+      <div class="consistency23__description">
+        <span class="consistency23__tag">MODEL 01</span>
+
+        <h2>Strong Consistency</h2>
+
+        <p>
+          Reads reflect the latest completed write,
+          without exposing outdated copies.
+        </p>
+      </div>
+
+      <!-- Initial state -->
+      <div class="consistency23__state-slot">
+
+        <div class="consistency23__state">
+          <span class="consistency23__state-label">
+            INITIAL STATE
+          </span>
+
+          <div class="consistency23__record">
+            <code>Customers</code>
+            <strong>Ali</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__copy">
+            <code>Orders</code>
+            <strong>Ali</strong>
+          </div>
+
+          <span class="consistency23__status">
+            ✓ Consistent
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Atomic update -->
+      <div class="consistency23__state-slot">
+
+        <div
+          class="consistency23__state consistency23__atomic"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="consistency23__state-label">
+            ATOMIC UPDATE
+          </span>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Customers</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Orders</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <span class="consistency23__status">
+            ✓ No visible stale copy
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Subsequent read -->
+      <div class="consistency23__state-slot">
+
+        <div
+          class="consistency23__state"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="consistency23__state-label">
+            SUBSEQUENT READ
+          </span>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Customers</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Orders</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <span class="consistency23__status">
+            ✓ Consistent
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Eventual consistency -->
+    <section class="consistency23__row consistency23__eventual">
+
+      <div class="consistency23__description">
+        <span class="consistency23__tag">MODEL 02</span>
+
+        <h2>Eventual Consistency</h2>
+
+        <p>
+          Copies may temporarily differ but converge
+          when updates stop and propagation succeeds.
+        </p>
+      </div>
+
+      <!-- Initial state -->
+      <div class="consistency23__state-slot">
+
+        <div class="consistency23__state">
+          <span class="consistency23__state-label">
+            INITIAL STATE
+          </span>
+
+          <div class="consistency23__record">
+            <code>Customers</code>
+            <strong>Ali</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__copy">
+            <code>Orders</code>
+            <strong>Ali</strong>
+          </div>
+
+          <span class="consistency23__status">
+            ✓ Consistent
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Temporary mismatch -->
+      <div class="consistency23__state-slot">
+
+        <div
+          class="consistency23__state consistency23__mismatch"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="consistency23__state-label">
+            PROPAGATION PENDING
+          </span>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Customers</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__stale">
+            <code>Orders</code>
+            <strong>Ali</strong>
+          </div>
+
+          <span class="consistency23__status consistency23__warning">
+            ! Temporarily stale
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Convergence -->
+      <div class="consistency23__state-slot">
+
+        <div
+          class="consistency23__state consistency23__converged"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="consistency23__state-label">
+            UPDATE PROPAGATED
+          </span>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Customers</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <div class="consistency23__record consistency23__updated">
+            <code>Orders</code>
+            <strong>Ali Reza</strong>
+          </div>
+
+          <span class="consistency23__status">
+            ✓ Copies converged
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Trade-offs -->
+    <div class="consistency23__comparison-slot">
+
+      <div
+        class="consistency23__comparison"
+        data-step="4"
+        data-animation="fade-in"
+      >
+        <div class="consistency23__summary-card">
+          <span class="consistency23__green">
+            STRONG CONSISTENCY
+          </span>
+
+          <strong>Immediate visibility guarantees</strong>
+
+          <p>
+            Suitable when stale values are unacceptable.
+            May require additional coordination.
+          </p>
+        </div>
+
+        <div class="consistency23__summary-card">
+          <span class="consistency23__purple">
+            EVENTUAL CONSISTENCY
+          </span>
+
+          <strong>Asynchronous propagation</strong>
+
+          <p>
+            Suitable when temporary staleness is acceptable.
+            Requires reliable delivery and recovery.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="consistency23__footer">
+
+    <div
+      class="consistency23__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <span>KEY QUESTION</span>
+
+      <strong>
+        How much staleness can the application tolerate?
+      </strong>
+
+      <small>
+        Eventual consistency does not guarantee a fixed convergence time.
+      </small>
+    </div>
+
+  </footer>
+
+</article>

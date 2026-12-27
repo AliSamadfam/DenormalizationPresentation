@@ -1,0 +1,186 @@
+<article
+  class="slide intro-slide"
+  id="slide-01"
+  data-slide-root
+  data-slide-id="01"
+  data-chapter="Understanding the Problem"
+>
+  <section class="intro-slide__copy" aria-labelledby="slide-01-title">
+    <p class="intro-slide__chapter">CHAPTER 01 — UNDERSTANDING THE PROBLEM</p>
+    <h1 class="intro-slide__title" id="slide-01-title">Denormalization</h1>
+    <p class="intro-slide__subtitle">When and Why It's Useful</p>
+    <p class="intro-slide__support">
+      Exploring the trade-off between data consistency and query performance.
+    </p>
+    <p class="intro-slide__question" data-step="1" data-animation="slide-up">
+      What if storing redundant data could make a database more efficient?
+    </p>
+  </section>
+
+  <figure class="intro-slide__visual" aria-label="Database structure transition diagram">
+    <div class="intro-slide__diagram-wrap">
+      <svg
+        class="intro-slide__diagram"
+        viewBox="0 0 540 500"
+        role="img"
+        aria-labelledby="slide-01-diagram-title slide-01-diagram-description"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title id="slide-01-diagram-title">Normalized database structure</title>
+        <desc id="slide-01-diagram-description">
+          Customers connect to Orders, and Orders connect to Payments. At the final step,
+          customer_name is copied into Orders while remaining in Customers.
+        </desc>
+        <defs>
+          <marker
+            id="slide-01-arrow-cyan"
+            viewBox="0 0 8 8"
+            refX="7"
+            refY="4"
+            markerWidth="7"
+            markerHeight="7"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
+          >
+            <path d="M 0 0 L 8 4 L 0 8 z" class="intro-slide__arrow intro-slide__arrow--cyan" />
+          </marker>
+        </defs>
+
+        <text class="intro-slide__diagram-label" x="270" y="46" text-anchor="middle">
+          Normalized Structure
+        </text>
+
+        <g class="intro-slide__relationships" fill="none">
+          <path
+            class="intro-slide__relationship"
+            d="M 220 190 H 285 V 235 H 310"
+            marker-end="url(#slide-01-arrow-cyan)"
+          />
+          <path
+            class="intro-slide__relationship"
+            d="M 520 190 H 530 V 438 H 520"
+            marker-end="url(#slide-01-arrow-cyan)"
+          />
+        </g>
+
+        <g class="intro-slide__table" aria-hidden="true">
+          <rect x="10" y="105" width="210" height="145" rx="12" />
+          <path class="intro-slide__table-rule" d="M 10 151 H 220" />
+          <text class="intro-slide__table-name" x="28" y="137">Customers</text>
+          <text class="intro-slide__field" x="28" y="195">customer_id</text>
+          <text class="intro-slide__key intro-slide__key--primary" x="204" y="195" text-anchor="end">
+            PK
+          </text>
+          <text class="intro-slide__field" x="28" y="232">customer_name</text>
+        </g>
+
+        <g class="intro-slide__table" aria-hidden="true">
+          <rect class="intro-slide__orders-card--normal" x="310" y="105" width="210" height="145" rx="12" />
+          <path class="intro-slide__table-rule" d="M 310 151 H 520" />
+          <text class="intro-slide__table-name" x="328" y="137">Orders</text>
+          <text class="intro-slide__field" x="328" y="195">order_id</text>
+          <text class="intro-slide__key intro-slide__key--primary" x="504" y="195" text-anchor="end">
+            PK
+          </text>
+          <text class="intro-slide__field" x="328" y="232">customer_id</text>
+          <text class="intro-slide__key intro-slide__key--foreign" x="504" y="232" text-anchor="end">
+            FK
+          </text>
+        </g>
+
+        <g class="intro-slide__table" aria-hidden="true">
+          <rect x="310" y="340" width="210" height="140" rx="12" />
+          <path class="intro-slide__table-rule" d="M 310 386 H 520" />
+          <text class="intro-slide__table-name" x="328" y="372">Payments</text>
+          <text class="intro-slide__field" x="328" y="412">payment_id</text>
+          <text class="intro-slide__key intro-slide__key--primary" x="504" y="412" text-anchor="end">
+            PK
+          </text>
+          <text class="intro-slide__field" x="328" y="445">order_id</text>
+          <text class="intro-slide__key intro-slide__key--foreign" x="504" y="445" text-anchor="end">
+            FK
+          </text>
+          <text class="intro-slide__field" x="328" y="472">amount</text>
+        </g>
+      </svg>
+
+      <div
+        class="intro-slide__diagram-step intro-slide__relationship-step"
+        data-step="1"
+        data-animation="fade-in"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 540 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker
+              id="slide-01-arrow-cyan-step"
+              viewBox="0 0 8 8"
+              refX="7"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              markerUnits="userSpaceOnUse"
+              orient="auto"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" class="intro-slide__arrow intro-slide__arrow--cyan" />
+            </marker>
+          </defs>
+          <path
+            class="intro-slide__relationship intro-slide__relationship--highlight"
+            d="M 220 190 H 285 V 235 H 310"
+            marker-end="url(#slide-01-arrow-cyan-step)"
+            pathLength="1"
+          />
+        </svg>
+      </div>
+
+      <div
+        class="intro-slide__diagram-step intro-slide__denormalized-step"
+        data-step="2"
+        data-animation="fade-in"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 540 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker
+              id="slide-01-arrow-purple-step"
+              viewBox="0 0 8 8"
+              refX="7"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              markerUnits="userSpaceOnUse"
+              orient="auto"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" class="intro-slide__arrow intro-slide__arrow--purple" />
+            </marker>
+          </defs>
+          <text class="intro-slide__diagram-label intro-slide__diagram-label--next" x="270" y="46" text-anchor="middle">
+            Denormalized Structure
+          </text>
+          <path class="intro-slide__order-extension" d="M 310 250 V 295 H 520 V 250" />
+          <path
+            class="intro-slide__copy-connection"
+            d="M 220 235 H 275 V 280 H 310"
+            marker-end="url(#slide-01-arrow-purple-step)"
+            pathLength="1"
+          />
+          <g class="intro-slide__duplicated-field">
+            <rect x="311" y="251" width="208" height="43" />
+            <text class="intro-slide__field intro-slide__field--duplicated" x="328" y="280">
+              customer_name
+            </text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <figcaption
+      class="intro-slide__redundancy-label"
+      data-step="2"
+      data-animation="fade-in"
+    >
+      Intentional Data Redundancy
+    </figcaption>
+  </figure>
+</article>

@@ -1,0 +1,284 @@
+<article
+  class="slide decision24"
+  id="slide-24"
+  data-slide-root
+  data-slide-id="24"
+  data-chapter="Practical Implementation &amp; Conclusion"
+>
+  <header class="decision24__header">
+    <span class="decision24__eyebrow">
+      CHAPTER 05 — PRACTICAL IMPLEMENTATION &amp; CONCLUSION
+    </span>
+
+    <h1>Decision Framework</h1>
+
+    <p>
+      A systematic approach to deciding whether denormalization
+      is worth introducing.
+    </p>
+  </header>
+
+  <div class="decision24__body">
+
+    <div class="decision24__column-heading">
+      <span>STAGE</span>
+      <span>ENGINEERING QUESTION</span>
+      <span class="decision24__continue-heading">
+        WHEN TO CONTINUE
+      </span>
+      <span class="decision24__alternative-heading">
+        OTHERWISE
+      </span>
+    </div>
+
+    <div class="decision24__framework">
+
+      <!-- Stage 1 -->
+      <section class="decision24__row">
+
+        <div class="decision24__stage">
+          <div class="decision24__number">01</div>
+          <span>MEASURE</span>
+        </div>
+
+        <div class="decision24__question">
+          <h2>Is There a Real Bottleneck?</h2>
+
+          <p>
+            Profile frequent queries, measure latency,
+            and identify expensive operations.
+          </p>
+
+          <div class="decision24__tools">
+            <code>EXPLAIN</code>
+            <span>Query Metrics</span>
+          </div>
+        </div>
+
+        <div
+          class="decision24__answer decision24__continue"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span>CONFIRMED</span>
+
+          <strong>
+            A frequent read query is measurably expensive.
+          </strong>
+
+          <small>Continue to optimization ↓</small>
+        </div>
+
+        <div
+          class="decision24__answer decision24__alternative"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span>NOT CONFIRMED</span>
+
+          <strong>
+            Keep the normalized design.
+          </strong>
+
+          <small>Avoid premature optimization.</small>
+        </div>
+
+      </section>
+
+      <!-- Stage 2 -->
+      <section class="decision24__row">
+
+        <div class="decision24__stage">
+          <div class="decision24__number">02</div>
+          <span>OPTIMIZE</span>
+        </div>
+
+        <div class="decision24__question">
+          <h2>Can Simpler Changes Solve It?</h2>
+
+          <p>
+            Evaluate indexes, query rewrites,
+            and appropriate caching strategies.
+          </p>
+
+          <div class="decision24__tools">
+            <code>INDEX</code>
+            <span>Query Rewrite</span>
+            <span>Cache</span>
+          </div>
+        </div>
+
+        <div
+          class="decision24__answer decision24__continue"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>STILL EXPENSIVE</span>
+
+          <strong>
+            Simpler optimizations do not meet the target.
+          </strong>
+
+          <small>Evaluate redundancy ↓</small>
+        </div>
+
+        <div
+          class="decision24__answer decision24__alternative"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>TARGET MET</span>
+
+          <strong>
+            Use the simpler solution.
+          </strong>
+
+          <small>No additional schema redundancy needed.</small>
+        </div>
+
+      </section>
+
+      <!-- Stage 3 -->
+      <section class="decision24__row">
+
+        <div class="decision24__stage">
+          <div class="decision24__number">03</div>
+          <span>ASSESS</span>
+        </div>
+
+        <div class="decision24__question">
+          <h2>Is Redundancy Manageable?</h2>
+
+          <p>
+            Evaluate access patterns, update frequency,
+            storage requirements, and consistency needs.
+          </p>
+
+          <div class="decision24__tools">
+            <span>Read / Write Ratio</span>
+            <span>Freshness</span>
+          </div>
+        </div>
+
+        <div
+          class="decision24__answer decision24__continue"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span>MANAGEABLE</span>
+
+          <strong>
+            Maintenance and consistency costs are acceptable.
+          </strong>
+
+          <small>Build a targeted prototype ↓</small>
+        </div>
+
+        <div
+          class="decision24__answer decision24__alternative"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span>TOO RISKY</span>
+
+          <strong>
+            Retain the normalized structure or revise the design.
+          </strong>
+
+          <small>Protect correctness and maintainability.</small>
+        </div>
+
+      </section>
+
+      <!-- Stage 4 -->
+      <section class="decision24__row">
+
+        <div class="decision24__stage">
+          <div class="decision24__number">04</div>
+          <span>VALIDATE</span>
+        </div>
+
+        <div class="decision24__question">
+          <h2>Does the Prototype Deliver?</h2>
+
+          <p>
+            Compare both designs under the same workload
+            and verify data correctness.
+          </p>
+
+          <div class="decision24__tools">
+            <span>Benchmark</span>
+            <span>Consistency Tests</span>
+          </div>
+        </div>
+
+        <div
+          class="decision24__answer decision24__continue"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <span>BENEFIT PROVEN</span>
+
+          <strong>
+            Performance improves within the cost and correctness limits.
+          </strong>
+
+          <small>Introduce the targeted change.</small>
+        </div>
+
+        <div
+          class="decision24__answer decision24__alternative"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <span>BENEFIT NOT PROVEN</span>
+
+          <strong>
+            Reject or revise the prototype.
+          </strong>
+
+          <small>Do not deploy unnecessary complexity.</small>
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <footer class="decision24__footer">
+
+    <div
+      class="decision24__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="decision24__principle">
+        <span>FINAL DECISION RULE</span>
+
+        <strong>
+          Normalize by default. Denormalize selectively.
+        </strong>
+      </div>
+
+      <div class="decision24__criteria">
+        <div>
+          <span>Performance</span>
+          <strong>Measured</strong>
+        </div>
+
+        <div>
+          <span>Consistency</span>
+          <strong>Protected</strong>
+        </div>
+
+        <div>
+          <span>Maintenance</span>
+          <strong>Manageable</strong>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

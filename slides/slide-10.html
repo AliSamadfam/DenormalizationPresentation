@@ -1,0 +1,268 @@
+<article
+  class="slide denorm10"
+  id="slide-10"
+  data-slide-root
+  data-slide-id="10"
+  data-chapter="Understanding Normalization &amp; Denormalization"
+>
+  <header class="denorm10__header">
+    <span class="denorm10__eyebrow">
+      CHAPTER 02 — DATABASE FUNDAMENTALS
+    </span>
+
+    <h1>Introducing Denormalization</h1>
+
+    <p>
+      Intentionally introducing redundancy to simplify
+      frequent data retrieval.
+    </p>
+  </header>
+
+  <div class="denorm10__body">
+
+    <!-- Normalized structure -->
+    <section class="denorm10__panel denorm10__normalized">
+
+      <div class="denorm10__panel-heading">
+        <span class="denorm10__tag">BEFORE</span>
+        <h2>Normalized</h2>
+        <p>Customer information stored separately.</p>
+      </div>
+
+      <div class="denorm10__database">
+
+        <div class="denorm10__table-card">
+          <h3>Customers</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>customer_id</th>
+                <th>customer_name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="denorm10__original">Ali</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="denorm10__original">Sahel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="denorm10__connector">
+          <span class="denorm10__connector-line"></span>
+          <span>1:N</span>
+        </div>
+
+        <div class="denorm10__table-card">
+          <h3>Orders</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>customer_id</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1042</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>1043</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>1044</td>
+                <td>2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="denorm10__query-slot">
+        <div
+          class="denorm10__query"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="denorm10__query-label">
+            RETRIEVING CUSTOMER NAMES
+          </span>
+
+          <pre><code><span>SELECT</span> o.order_id, c.customer_name
+<span>FROM</span> Orders o
+<span>JOIN</span> Customers c
+  <span>ON</span> o.customer_id = c.customer_id;</code></pre>
+
+          <span class="denorm10__query-note">
+            Two tables · One JOIN
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Transformation -->
+    <div class="denorm10__transition">
+
+      <div
+        class="denorm10__transition-content"
+        data-step="2"
+        data-animation="fade-in"
+      >
+        <span class="denorm10__arrow" aria-hidden="true">
+          →
+        </span>
+
+        <strong>Duplicate</strong>
+
+        <span>Customer<br />Name</span>
+      </div>
+
+    </div>
+
+    <!-- Denormalized structure -->
+    <section class="denorm10__panel denorm10__denormalized">
+
+      <div class="denorm10__panel-heading">
+        <span class="denorm10__tag">AFTER</span>
+        <h2>Denormalized</h2>
+        <p>Customer names also stored with orders.</p>
+      </div>
+
+      <div class="denorm10__database">
+
+        <div class="denorm10__destination-slot">
+
+          <div
+            class="denorm10__destination"
+            data-step="2"
+            data-animation="slide-up"
+          >
+
+            <div class="denorm10__table-card">
+              <h3>Customers</h3>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>customer_id</th>
+                    <th>customer_name</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Ali</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Sahel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="denorm10__connector">
+              <span class="denorm10__connector-line"></span>
+              <span>1:N</span>
+            </div>
+
+            <div class="denorm10__table-card">
+              <h3>Orders</h3>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>order_id</th>
+                    <th>customer_id</th>
+                    <th class="denorm10__duplicated">
+                      customer_name
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1042</td>
+                    <td>1</td>
+                    <td class="denorm10__duplicated">Ali</td>
+                  </tr>
+                  <tr>
+                    <td>1043</td>
+                    <td>1</td>
+                    <td class="denorm10__duplicated">Ali</td>
+                  </tr>
+                  <tr>
+                    <td>1044</td>
+                    <td>2</td>
+                    <td class="denorm10__duplicated">Sahel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <span class="denorm10__redundancy-label">
+              Intentional Data Redundancy
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="denorm10__query-slot">
+        <div
+          class="denorm10__query"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="denorm10__query-label">
+            RETRIEVING CUSTOMER NAMES
+          </span>
+
+          <pre><code><span>SELECT</span> order_id, customer_name
+<span>FROM</span> Orders;</code></pre>
+
+          <span class="denorm10__query-note">
+            One table · No JOIN required
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="denorm10__footer">
+
+    <div
+      class="denorm10__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="denorm10__benefit">
+        <span>BENEFIT</span>
+        <strong>Simpler Read Queries</strong>
+      </div>
+
+      <span class="denorm10__divider"></span>
+
+      <div class="denorm10__cost">
+        <span>TRADE-OFF</span>
+        <strong>More Data to Keep Consistent</strong>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

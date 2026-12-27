@@ -1,0 +1,244 @@
+<article
+  class="slide apply26"
+  id="slide-26"
+  data-slide-root
+  data-slide-id="26"
+  data-chapter="Practical Implementation &amp; Conclusion"
+>
+  <header class="apply26__header">
+    <span class="apply26__eyebrow">
+      CHAPTER 05 — PRACTICAL IMPLEMENTATION &amp; CONCLUSION
+    </span>
+
+    <h1>Applying Denormalization</h1>
+
+    <p>
+      Introduce targeted redundancy through a controlled database migration.
+    </p>
+  </header>
+
+  <div class="apply26__body">
+
+    <!-- Stage 1: Schema change -->
+    <section class="apply26__card">
+
+      <div class="apply26__card-heading">
+        <span class="apply26__number">01</span>
+
+        <div>
+          <span class="apply26__tag">SCHEMA CHANGE</span>
+          <h2>Add the Redundant Attribute</h2>
+        </div>
+      </div>
+
+      <p>Add the customer name to the existing Orders table.</p>
+
+      <div class="apply26__content-slot">
+
+        <div
+          class="apply26__implementation"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <div class="apply26__sql">
+            <pre><code><b>ALTER TABLE</b> Orders
+<b>ADD COLUMN</b> customer_name VARCHAR(100);</code></pre>
+          </div>
+
+          <div class="apply26__fields">
+            <code>order_id</code>
+            <code>customer_id</code>
+            <code class="apply26__new-field">customer_name</code>
+          </div>
+
+          <small>
+            Retain the foreign key and the original Customers table.
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Stage 2: Backfill -->
+    <section class="apply26__card">
+
+      <div class="apply26__card-heading">
+        <span class="apply26__number">02</span>
+
+        <div>
+          <span class="apply26__tag">DATA MIGRATION</span>
+          <h2>Populate Existing Records</h2>
+        </div>
+      </div>
+
+      <p>Copy authoritative values into existing order records.</p>
+
+      <div class="apply26__content-slot">
+
+        <div
+          class="apply26__implementation"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <div class="apply26__sql">
+            <pre><code><b>UPDATE</b> Orders o
+<b>SET</b> customer_name = c.customer_name
+<b>FROM</b> Customers c
+<b>WHERE</b> o.customer_id = c.customer_id;</code></pre>
+          </div>
+
+          <table class="apply26__table">
+            <thead>
+              <tr>
+                <th>order_id</th>
+                <th>customer_id</th>
+                <th>customer_name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1042</td><td>1</td>
+                <td class="apply26__copied">Ali</td>
+              </tr>
+              <tr>
+                <td>1044</td><td>2</td>
+                <td class="apply26__copied">Sahel</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Stage 3: Maintenance -->
+    <section class="apply26__card">
+
+      <div class="apply26__card-heading">
+        <span class="apply26__number">03</span>
+
+        <div>
+          <span class="apply26__tag">CONSISTENCY MAINTENANCE</span>
+          <h2>Maintain Every Copy</h2>
+        </div>
+      </div>
+
+      <p>Define how duplicated values remain synchronized.</p>
+
+      <div class="apply26__content-slot">
+
+        <div
+          class="apply26__implementation"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <div class="apply26__rule">
+            <span>NEW ORDER</span>
+
+            <div>
+              <strong>Read authoritative name</strong>
+              <b>→</b>
+              <strong>Insert order with copied name</strong>
+            </div>
+          </div>
+
+          <div class="apply26__rule">
+            <span>CUSTOMER NAME CHANGE</span>
+
+            <div>
+              <strong>Update Customers</strong>
+              <b>+</b>
+              <strong>Update affected Orders</strong>
+            </div>
+          </div>
+
+          <div class="apply26__transaction-note">
+            Use atomic transactions and coordinate concurrent writes.
+          </div>
+
+          <small>
+            Cover new orders, customer changes, and order reassignment.
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Stage 4: Read query -->
+    <section class="apply26__card">
+
+      <div class="apply26__card-heading">
+        <span class="apply26__number">04</span>
+
+        <div>
+          <span class="apply26__tag">QUERY OPTIMIZATION</span>
+          <h2>Simplify the Read Query</h2>
+        </div>
+      </div>
+
+      <p>Retrieve the required attributes directly from Orders.</p>
+
+      <div class="apply26__content-slot">
+
+        <div
+          class="apply26__implementation"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <div class="apply26__sql">
+            <pre><code><b>SELECT</b> order_id, customer_name
+<b>FROM</b> Orders
+<b>ORDER BY</b> order_id <b>DESC</b>
+<b>LIMIT</b> 20;</code></pre>
+          </div>
+
+          <div class="apply26__comparison">
+            <div>
+              <strong>2 → 1</strong>
+              <span>Tables referenced</span>
+            </div>
+
+            <div>
+              <strong>1 → 0</strong>
+              <span>JOINs required</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="apply26__footer">
+
+    <div class="apply26__migration-note">
+      <span>POSTGRESQL EXAMPLE</span>
+
+      <p>
+        Simplified migration with writes paused during backfill.
+        Validate copied values and enable maintenance before switching reads.
+      </p>
+    </div>
+
+    <div
+      class="apply26__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <strong>Targeted Redundancy</strong>
+
+      <span>
+        One additional attribute. The original relational structure is preserved.
+      </span>
+    </div>
+
+  </footer>
+
+</article>

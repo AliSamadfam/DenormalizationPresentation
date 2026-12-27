@@ -1,0 +1,266 @@
+<article
+  class="slide faster18"
+  id="slide-18"
+  data-slide-root
+  data-slide-id="18"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="faster18__header">
+    <span class="faster18__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+
+    <h1>What Actually Gets Faster?</h1>
+
+    <p>
+      Denormalization can reduce the amount of work required
+      to answer specific queries.
+    </p>
+  </header>
+
+  <div class="faster18__body">
+
+    <!-- Fewer joins -->
+    <section class="faster18__panel">
+
+      <header class="faster18__panel-header">
+        <span class="faster18__number">01</span>
+        <span class="faster18__category">QUERY PROCESSING</span>
+
+        <h2>Fewer JOINs</h2>
+
+        <p>Retrieve an order with its customer name.</p>
+      </header>
+
+      <div class="faster18__before">
+        <span class="faster18__label">NORMALIZED</span>
+
+        <div class="faster18__join-sources">
+          <div>Orders</div>
+          <div>Customers</div>
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__operation">
+          JOIN
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__result">
+          #1042 · Ali
+        </div>
+      </div>
+
+      <div class="faster18__transition">
+        ↓
+      </div>
+
+      <div class="faster18__after-slot">
+
+        <div
+          class="faster18__after"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="faster18__label">DENORMALIZED</span>
+
+          <div class="faster18__stored">
+            <strong>Orders</strong>
+            <code>customer_name = Ali</code>
+          </div>
+
+          <div class="faster18__line">↓</div>
+
+          <div class="faster18__result">
+            #1042 · Ali
+          </div>
+
+          <div class="faster18__metric">
+            <strong>1 → 0</strong>
+            <span>JOINs required</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Less computation -->
+    <section class="faster18__panel">
+
+      <header class="faster18__panel-header">
+        <span class="faster18__number">02</span>
+        <span class="faster18__category">COMPUTATION</span>
+
+        <h2>Less Computation</h2>
+
+        <p>Retrieve a customer's total order value.</p>
+      </header>
+
+      <div class="faster18__before">
+        <span class="faster18__label">ON-DEMAND CALCULATION</span>
+
+        <div class="faster18__amounts">
+          <div>$120</div>
+          <div>$80</div>
+          <div>$50</div>
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__operation">
+          SUM()
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__result">
+          $250
+        </div>
+      </div>
+
+      <div class="faster18__transition">
+        ↓
+      </div>
+
+      <div class="faster18__after-slot">
+
+        <div
+          class="faster18__after"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="faster18__label">PRECOMPUTED RESULT</span>
+
+          <div class="faster18__stored">
+            <strong>Customer_Stats</strong>
+            <code>total_spent = 250</code>
+          </div>
+
+          <div class="faster18__line">↓</div>
+
+          <div class="faster18__result">
+            $250
+          </div>
+
+          <div class="faster18__metric">
+            <strong>3 → 1</strong>
+            <span>Source values vs. stored total</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Data locality -->
+    <section class="faster18__panel">
+
+      <header class="faster18__panel-header">
+        <span class="faster18__number">03</span>
+        <span class="faster18__category">DATA ACCESS</span>
+
+        <h2>Better Data Locality</h2>
+
+        <p>Retrieve an order and related information.</p>
+      </header>
+
+      <div class="faster18__before">
+        <span class="faster18__label">REFERENCED DOCUMENTS</span>
+
+        <div class="faster18__documents">
+          <div>Order</div>
+          <div>Customer</div>
+          <div>Product</div>
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__operation">
+          Resolve References
+        </div>
+
+        <div class="faster18__line">↓</div>
+
+        <div class="faster18__result">
+          Order Details
+        </div>
+      </div>
+
+      <div class="faster18__transition">
+        ↓
+      </div>
+
+      <div class="faster18__after-slot">
+
+        <div
+          class="faster18__after"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="faster18__label">EMBEDDED DOCUMENT</span>
+
+          <div class="faster18__stored">
+            <strong>Order #1042</strong>
+
+            <div class="faster18__nested">
+              <code>Ali</code>
+              <code>Headphones</code>
+            </div>
+          </div>
+
+          <div class="faster18__line">↓</div>
+
+          <div class="faster18__result">
+            Order Details
+          </div>
+
+          <div class="faster18__metric">
+            <strong>3 → 1</strong>
+            <span>Documents needed in this example</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="faster18__footer">
+
+    <div
+      class="faster18__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div class="faster18__warning">
+        <span>IMPORTANT DISTINCTION</span>
+
+        <strong>
+          Less logical work does not guarantee lower latency.
+        </strong>
+
+        <p>
+          Actual performance depends on indexes, execution plans,
+          data size, hardware, and workload.
+        </p>
+      </div>
+
+      <div class="faster18__measurement">
+        <span>MEASURE THE REAL IMPACT</span>
+
+        <div class="faster18__badges">
+          <span>Query Latency</span>
+          <span>CPU Usage</span>
+          <span>Logical Reads</span>
+          <span>Write Overhead</span>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+</article>

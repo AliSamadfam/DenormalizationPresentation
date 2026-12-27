@@ -1,0 +1,461 @@
+/* Slide 08: reserved for future scoped styling. */
+/* Slide 08 — Normalization Forms */
+
+#slide-08 {
+  --nf-cyan: #22d3ee;
+  --nf-purple: #a78bfa;
+  --nf-green: #34d399;
+  --nf-text: #f1f5f9;
+  --nf-secondary: #cbd5e1;
+  --nf-muted: #94a3b8;
+  --nf-border: #334155;
+  --nf-surface: #111827;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(8px, 1.2vh, 18px);
+  padding: clamp(16px, 2vw, 36px);
+  box-sizing: border-box;
+}
+
+#slide-08 *,
+#slide-08 *::before,
+#slide-08 *::after {
+  box-sizing: border-box;
+}
+
+#slide-08 [hidden] {
+  display: none !important;
+}
+
+/* Header */
+
+#slide-08 .nf08__header {
+  margin: 0;
+}
+
+#slide-08 .nf08__eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--nf-cyan);
+  font-size: clamp(10px, 0.8vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+#slide-08 .nf08__header h1 {
+  margin: 0;
+  color: var(--nf-text);
+  font-size: clamp(30px, 3vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+#slide-08 .nf08__header p {
+  margin: 7px 0 0;
+  color: var(--nf-muted);
+  font-size: clamp(14px, 1.2vw, 21px);
+}
+
+/* Main layout */
+
+#slide-08 .nf08__body {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vh, 18px);
+  min-height: 0;
+}
+
+#slide-08 .nf08__row {
+  --nf-accent: var(--nf-cyan);
+
+  display: grid;
+  grid-template-columns:
+    minmax(90px, 0.85fr)
+    minmax(130px, 1.15fr)
+    minmax(0, 3.5fr);
+
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(10px, 1.3vw, 24px);
+  padding: clamp(10px, 1.1vw, 20px);
+
+  border: 1px solid var(--nf-border);
+  border-left: 3px solid var(--nf-accent);
+  border-radius: 10px;
+  background: var(--nf-surface);
+}
+
+#slide-08 .nf08__row--second {
+  --nf-accent: var(--nf-purple);
+}
+
+#slide-08 .nf08__row--third {
+  --nf-accent: var(--nf-green);
+}
+
+/* Normal form identity */
+
+#slide-08 .nf08__identity {
+  min-width: 0;
+}
+
+#slide-08 .nf08__number {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--nf-muted);
+}
+
+#slide-08 .nf08__identity h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--nf-accent);
+}
+
+#slide-08 .nf08__identity > span:last-child {
+  display: block;
+  margin-top: 5px;
+  color: var(--nf-muted);
+  font-size: clamp(10px, 0.8vw, 14px);
+  line-height: 1.3;
+}
+
+/* Scientific definitions */
+
+#slide-08 .nf08__definition {
+  min-width: 0;
+}
+
+#slide-08 .nf08__definition h3 {
+  margin: 0 0 6px;
+  color: var(--nf-text);
+  font-size: clamp(14px, 1.25vw, 22px);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+#slide-08 .nf08__definition p {
+  margin: 0;
+  color: var(--nf-secondary);
+  font-size: clamp(11px, 0.95vw, 17px);
+  line-height: 1.45;
+}
+
+/* Before and after examples */
+
+#slide-08 .nf08__example {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    24px
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#slide-08 .nf08__before,
+#slide-08 .nf08__after {
+  min-width: 0;
+}
+
+#slide-08 .nf08__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--nf-muted);
+  font-size: clamp(9px, 0.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+#slide-08 .nf08__after .nf08__label {
+  color: var(--nf-cyan);
+}
+
+#slide-08 .nf08__arrow {
+  color: var(--nf-accent);
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Database tables */
+
+#slide-08 table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  border: 1px solid var(--nf-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: clamp(10px, 0.85vw, 15px);
+  line-height: 1.35;
+}
+
+#slide-08 th,
+#slide-08 td {
+  padding: clamp(4px, 0.5vh, 9px) 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#slide-08 th {
+  color: var(--nf-secondary);
+  background: #1e293b;
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+#slide-08 td {
+  color: var(--nf-text);
+  background: rgba(15, 23, 42, 0.65);
+  border-top: 1px solid rgba(51, 65, 85, 0.65);
+}
+
+#slide-08 .nf08__problem {
+  color: #ddd6fe;
+  background: rgba(167, 139, 250, 0.15);
+}
+
+#slide-08 .nf08__key {
+  color: var(--nf-cyan);
+  font-weight: 600;
+}
+
+#slide-08 .nf08__after table {
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+#slide-08 .nf08__after td {
+  background: rgba(34, 211, 238, 0.055);
+}
+
+/* Dependencies */
+
+#slide-08 .nf08__dependency {
+  margin-top: 6px;
+  color: var(--nf-purple);
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    monospace;
+  font-size: clamp(9px, 0.75vw, 13px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Decomposed relations */
+
+#slide-08 .nf08__relations {
+  display: grid;
+  gap: 5px;
+}
+
+#slide-08 .nf08__relation {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 9px;
+
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.045);
+}
+
+#slide-08 .nf08__relation strong {
+  color: var(--nf-cyan);
+  font-size: clamp(11px, 0.95vw, 16px);
+  font-weight: 650;
+}
+
+#slide-08 .nf08__relation code {
+  color: var(--nf-secondary);
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    monospace;
+  font-size: clamp(9px, 0.8vw, 14px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Final conclusion */
+
+#slide-08 .nf08__footer {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+#slide-08 .nf08__conclusion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 14px;
+
+  background: rgba(34, 211, 238, 0.065);
+  border-left: 3px solid var(--nf-cyan);
+  border-radius: 5px;
+}
+
+#slide-08 .nf08__check {
+  color: var(--nf-green);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#slide-08 .nf08__conclusion p {
+  margin: 0;
+  color: var(--nf-text);
+  font-size: clamp(13px, 1.15vw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Compact presentation screens */
+
+@media (max-height: 800px) {
+  #slide-08 {
+    padding: 14px 18px;
+    gap: 8px;
+  }
+
+  #slide-08 .nf08__body {
+    gap: 7px;
+  }
+
+  #slide-08 .nf08__row {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+
+  #slide-08 .nf08__header h1 {
+    font-size: clamp(28px, 2.8vw, 40px);
+  }
+
+  #slide-08 .nf08__header p {
+    margin-top: 4px;
+  }
+
+  #slide-08 .nf08__identity h2 {
+    font-size: clamp(28px, 2.8vw, 40px);
+  }
+
+  #slide-08 .nf08__relation {
+    padding: 4px 7px;
+  }
+
+  #slide-08 .nf08__footer {
+    min-height: 32px;
+  }
+
+  #slide-08 .nf08__conclusion {
+    padding: 5px 10px;
+  }
+}
+/* Layout correction */
+
+#slide-08 {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+#slide-08 .nf08__header {
+  grid-row: 1;
+  position: relative;
+  min-height: max-content;
+  padding-bottom: 8px;
+}
+
+#slide-08 .nf08__body {
+  grid-row: 2;
+  min-height: 0;
+  gap: 8px;
+}
+
+#slide-08 .nf08__footer {
+  grid-row: 3;
+}
+
+#slide-08 .nf08__row {
+  grid-template-columns:
+    minmax(90px, 0.8fr)
+    minmax(180px, 1.4fr)
+    minmax(0, 3.2fr);
+
+  column-gap: 16px;
+}
+
+#slide-08 .nf08__definition {
+  min-width: 0;
+  padding-right: 10px;
+  overflow-wrap: break-word;
+}
+
+#slide-08 .nf08__example {
+  min-width: 0;
+  gap: 10px;
+}
+/* Slide 08 — Final layout fix */
+
+#slide-08 .nf08__body {
+  gap: 7px;
+}
+
+#slide-08 .nf08__row {
+  padding: 6px 10px;
+  min-height: 0;
+  align-items: center;
+}
+
+#slide-08 .nf08__example {
+  min-height: 0;
+  align-items: center;
+}
+
+#slide-08 .nf08__relations {
+  display: grid;
+  gap: 4px;
+}
+
+#slide-08 .nf08__relation {
+  padding: 4px 8px;
+  min-height: 0;
+  gap: 3px;
+}
+
+#slide-08 .nf08__relation strong,
+#slide-08 .nf08__relation code {
+  display: block;
+  margin: 0;
+  line-height: 1.15;
+}
+
+#slide-08 .nf08__example th,
+#slide-08 .nf08__example td {
+  padding: 3px 6px;
+  line-height: 1.15;
+}
+
+#slide-08 .nf08__dependency {
+  margin-top: 3px;
+  line-height: 1.15;
+}

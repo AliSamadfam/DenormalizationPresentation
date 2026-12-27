@@ -1,0 +1,206 @@
+<article
+  class="slide case25"
+  id="slide-25"
+  data-slide-root
+  data-slide-id="25"
+  data-chapter="Practical Implementation &amp; Conclusion"
+>
+  <header class="case25__header">
+    <span class="case25__eyebrow">
+      CHAPTER 05 — PRACTICAL IMPLEMENTATION &amp; CONCLUSION
+    </span>
+
+    <h1>E-commerce Case Study</h1>
+
+    <p>
+      Applying denormalization to a frequently accessed order history page.
+    </p>
+  </header>
+
+  <div class="case25__body">
+
+    <!-- Application requirements -->
+    <section class="case25__application">
+
+      <div class="case25__panel-heading">
+        <span class="case25__tag">APPLICATION REQUIREMENT</span>
+        <h2>Order History</h2>
+        <p>Display each order with the current customer name.</p>
+      </div>
+
+      <div class="case25__window">
+
+        <div class="case25__window-header">
+          <div class="case25__window-dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <span>Order Management</span>
+        </div>
+
+        <div class="case25__window-body">
+          <div class="case25__window-title">
+            <strong>Recent Orders</strong>
+            <span>5 orders</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#1042</td><td>Ali</td></tr>
+              <tr><td>#1043</td><td>Ali</td></tr>
+              <tr><td>#1044</td><td>Sahel</td></tr>
+              <tr><td>#1045</td><td>Ali</td></tr>
+              <tr><td>#1046</td><td>Sahel</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="case25__workload-slot">
+
+        <div
+          class="case25__workload"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="case25__tag">ILLUSTRATIVE ACCESS PATTERN</span>
+
+          <div class="case25__metrics">
+            <div>
+              <strong>900</strong>
+              <span>Reads / min</span>
+            </div>
+
+            <div>
+              <strong>100</strong>
+              <span>Writes / min</span>
+            </div>
+          </div>
+
+          <div class="case25__ratio">
+            <span></span>
+            <span></span>
+          </div>
+
+          <small>90% reads · Hypothetical workload</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Database analysis -->
+    <section class="case25__analysis">
+
+      <div class="case25__panel-heading">
+        <span class="case25__tag">DATABASE ANALYSIS</span>
+        <h2>Current Implementation</h2>
+        <p>Customer names are retrieved from a separate table.</p>
+      </div>
+
+      <div class="case25__schema">
+
+        <div class="case25__table-card">
+          <h3>Customers</h3>
+
+          <div>
+            <span class="case25__key">PK</span>
+            <code>customer_id</code>
+          </div>
+
+          <div>
+            <code>customer_name</code>
+          </div>
+        </div>
+
+        <div class="case25__relationship">
+          <span>1:N</span>
+          <i></i>
+        </div>
+
+        <div class="case25__table-card">
+          <h3>Orders</h3>
+
+          <div>
+            <span class="case25__key">PK</span>
+            <code>order_id</code>
+          </div>
+
+          <div>
+            <span class="case25__key">FK</span>
+            <code>customer_id</code>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="case25__sql-slot">
+
+        <div
+          class="case25__sql"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>EXISTING READ QUERY</span>
+
+          <pre><code><b>SELECT</b> o.order_id, c.customer_name
+<b>FROM</b> Orders o
+<b>JOIN</b> Customers c
+  <b>ON</b> o.customer_id = c.customer_id
+<b>ORDER BY</b> o.order_id <b>DESC</b>
+<b>LIMIT</b> 20;</code></pre>
+
+          <div class="case25__query-note">
+            Two tables · One required JOIN
+          </div>
+        </div>
+
+      </div>
+
+      <div class="case25__target-slot">
+
+        <div
+          class="case25__target"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span>OPTIMIZATION CANDIDATE</span>
+
+          <strong>Orders.customer_name</strong>
+
+          <p>
+            Duplicate only the frequently requested attribute,
+            if profiling confirms that the JOIN is a bottleneck.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="case25__footer">
+
+    <div
+      class="case25__conclusion"
+      data-step="3"
+      data-animation="fade-in"
+    >
+      <span>CASE STUDY OBJECTIVE</span>
+
+      <strong>
+        Simplify frequent order reads while preserving
+        correctness and the authoritative customer record.
+      </strong>
+    </div>
+
+  </footer>
+
+</article>

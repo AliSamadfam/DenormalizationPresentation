@@ -1,0 +1,82 @@
+<article
+  class="slide"
+  id="slide-03"
+  data-slide-root
+  data-slide-id="03"
+  data-chapter="Understanding the Problem"
+>
+  <header class="slide-03__header">
+    <h1 class="slide-heading">Understanding the Workload</h1>
+    <p class="slide-03__subtitle">Not all database operations have the same frequency or cost.</p>
+  </header>
+
+  <section class="slide-03__comparison" aria-label="Read and write operations">
+    <section class="operation-column operation-column--reads" aria-labelledby="slide-03-reads-heading">
+      <header class="operation-column__heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <h2 id="slide-03-reads-heading">Read Operations</h2>
+      </header>
+      <ul class="operation-column__list" data-animation="stagger">
+        <li data-step="1" data-animation="slide-up">View order details</li>
+        <li data-step="1" data-animation="slide-up">Browse products</li>
+        <li data-step="1" data-animation="slide-up">Search products</li>
+        <li data-step="1" data-animation="slide-up">View order history</li>
+      </ul>
+    </section>
+
+    <section class="operation-column operation-column--writes" aria-labelledby="slide-03-writes-heading">
+      <header class="operation-column__heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m4 16.8-.8 4 4-.8L20 7.2 16.8 4 4 16.8Z" />
+          <path d="m14.8 6 3.2 3.2M12 21h9" />
+        </svg>
+        <h2 id="slide-03-writes-heading">Write Operations</h2>
+      </header>
+      <ul class="operation-column__list" data-animation="stagger">
+        <li data-step="1" data-animation="slide-up">Create an order</li>
+        <li data-step="1" data-animation="slide-up">Update customer information</li>
+        <li data-step="1" data-animation="slide-up">Update product prices</li>
+        <li data-step="1" data-animation="slide-up">Update payment status</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="slide-03__workload" aria-label="Illustrative request workload">
+    <div class="workload-chart" data-step="2" data-animation="fade-in">
+      <div class="workload-chart__heading">
+        <h2>Illustrative workload</h2>
+        <p>Illustrative only — not measured benchmark results</p>
+      </div>
+      <div
+        class="workload-chart__track"
+        role="img"
+        aria-label="Illustrative workload distribution: 90 percent reads and 10 percent writes"
+      >
+        <span class="workload-chart__read-segment"></span>
+        <span class="workload-chart__write-segment"></span>
+      </div>
+      <div class="workload-chart__metrics">
+        <p class="workload-chart__metric workload-chart__metric--reads">
+          <strong>Reads: 900 requests/min</strong>
+          <span>90% Reads</span>
+        </p>
+        <p class="workload-chart__metric workload-chart__metric--writes">
+          <strong>Writes: 100 requests/min</strong>
+          <span>10% Writes</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="slide-03__conclusion">
+    <p class="slide-03__workload-label" data-step="3" data-animation="fade-in">
+      Read-Heavy Workload
+    </p>
+    <p class="slide-03__final-statement" data-step="3" data-animation="slide-up">
+      When reads dominate the workload, optimizing data retrieval may become more valuable.
+    </p>
+  </footer>
+</article>

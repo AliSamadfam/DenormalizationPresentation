@@ -1,0 +1,160 @@
+<article
+  class="slide mv13"
+  id="slide-13"
+  data-slide-root
+  data-slide-id="13"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="mv13__header">
+    <span class="mv13__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+    <h1>Materialized Views</h1>
+    <p>Persist the result of a query and reuse it across multiple requests.</p>
+  </header>
+
+  <span class="mv13__marker m1" data-step="1"></span>
+  <span class="mv13__marker m2" data-step="2"></span>
+  <span class="mv13__marker m3" data-step="3"></span>
+  <span class="mv13__marker m4" data-step="4"></span>
+
+  <div class="mv13__body">
+    <!-- Regular view -->
+    <section class="mv13__panel">
+      <header>
+        <span class="mv13__tag">VIRTUAL RESULT</span>
+        <h2>Regular View</h2>
+        <p>Stores a query definition.</p>
+      </header>
+
+      <div class="mv13__sources">
+        <span>Customers</span>
+        <span>Orders</span>
+        <span>Order_Items</span>
+      </div>
+
+      <div class="mv13__flow">↓</div>
+
+      <div class="mv13__process">
+        <strong>JOIN + GROUP BY + SUM</strong>
+        <small>Query evaluated when accessed</small>
+      </div>
+
+      <div class="mv13__flow">↓</div>
+
+      <div class="mv13__result">
+        <span>QUERY RESULT</span>
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ali</td>
+              <td>
+                <span class="mv13__before">$250</span>
+                <span class="mv13__after">$290</span>
+              </td>
+            </tr>
+            <tr><td>Sahel</td><td>$180</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mv13__note-slot">
+        <p data-step="1" data-animation="fade-in">
+          The underlying query is evaluated when the view is accessed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <div class="mv13__middle">
+      <span>VS</span>
+    </div>
+
+    <!-- Materialized view -->
+    <section class="mv13__panel mv13__materialized">
+      <header>
+        <span class="mv13__tag">PERSISTED RESULT</span>
+        <h2>Materialized View</h2>
+        <p>Stores the query result physically.</p>
+      </header>
+
+      <div class="mv13__sources">
+        <span>Customers</span>
+        <span>Orders</span>
+        <span>Order_Items</span>
+      </div>
+
+      <div class="mv13__flow">↓</div>
+
+      <div class="mv13__process">
+        <strong>Execute and Materialize</strong>
+        <small>Compute during creation or refresh</small>
+      </div>
+
+      <div class="mv13__flow">↓</div>
+
+      <div class="mv13__result mv13__stored">
+        <span>STORED QUERY RESULT</span>
+
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ali</td>
+              <td class="mv13__stored-total">
+                <span class="mv13__old">$250</span>
+                <span class="mv13__fresh">$290</span>
+              </td>
+            </tr>
+            <tr><td>Sahel</td><td>$180</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mv13__note-slot">
+        <div class="mv13__status" data-step="2">
+          <span class="mv13__ready">✓ Stored result ready for reads</span>
+          <span class="mv13__stale">! Stored result is outdated</span>
+          <span class="mv13__synced">✓ Stored result refreshed</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="mv13__footer">
+    <div class="mv13__sql-slot">
+      <div class="mv13__sql" data-step="2" data-animation="fade-in">
+        <span>POSTGRESQL EXAMPLE</span>
+        <pre><code><b>SELECT</b> * <b>FROM</b> customer_sales;</code></pre>
+      </div>
+
+      <div class="mv13__sql" data-step="4" data-animation="fade-in">
+        <span>REFRESH STORED RESULTS</span>
+        <pre><code><b>REFRESH MATERIALIZED VIEW</b> customer_sales;</code></pre>
+      </div>
+    </div>
+
+    <div class="mv13__message">
+      <p class="mv13__msg0">
+        A view and a materialized view expose query results differently.
+      </p>
+      <p class="mv13__msg1">
+        A regular view does not persist its result.
+      </p>
+      <p class="mv13__msg2">
+        Repeated reads can reuse the materialized result.
+      </p>
+      <p class="mv13__msg3">
+        Ali places a new $40 order. The stored result becomes stale.
+      </p>
+      <p class="mv13__msg4">
+        Less repeated computation, but additional storage and refresh costs.
+      </p>
+    </div>
+  </footer>
+</article>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="An interactive presentation about when and why denormalization is useful."
+    >
+    <title>Denormalization: When and Why It's Useful</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/slides/slide-01.css">
+    <link rel="stylesheet" href="css/slides/slide-02.css">
+    <link rel="stylesheet" href="css/slides/slide-03.css">
+    <link rel="stylesheet" href="css/slides/slide-04.css">
+    <link rel="stylesheet" href="css/slides/slide-05.css">
+    <link rel="stylesheet" href="css/slides/slide-06.css">
+    <link rel="stylesheet" href="css/slides/slide-07.css">
+    <link rel="stylesheet" href="css/slides/slide-08.css">
+    <link rel="stylesheet" href="css/slides/slide-09.css">
+    <link rel="stylesheet" href="css/slides/slide-10.css">
+    <link rel="stylesheet" href="css/slides/slide-11.css">
+    <link rel="stylesheet" href="css/slides/slide-12.css">
+    <link rel="stylesheet" href="css/slides/slide-13.css">
+    <link rel="stylesheet" href="css/slides/slide-14.css">
+    <link rel="stylesheet" href="css/slides/slide-15.css">
+    <link rel="stylesheet" href="css/slides/slide-16.css">
+    <link rel="stylesheet" href="css/slides/slide-17.css">
+    <link rel="stylesheet" href="css/slides/slide-18.css">
+    <link rel="stylesheet" href="css/slides/slide-19.css">
+    <link rel="stylesheet" href="css/slides/slide-20.css">
+    <link rel="stylesheet" href="css/slides/slide-21.css">
+    <link rel="stylesheet" href="css/slides/slide-22.css">
+    <link rel="stylesheet" href="css/slides/slide-23.css">
+    <link rel="stylesheet" href="css/slides/slide-24.css">
+    <link rel="stylesheet" href="css/slides/slide-25.css">
+    <link rel="stylesheet" href="css/slides/slide-26.css">
+    <link rel="stylesheet" href="css/slides/slide-27.css">
+    <link rel="stylesheet" href="css/slides/slide-28.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/progress.css">
+    <link rel="stylesheet" href="css/overview.css">
+    <link rel="stylesheet" href="css/presentation-tools.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main id="presentation-app" class="presentation" aria-labelledby="presentation-title">
+      <header class="presentation__header navigation-header">
+        <h1 id="presentation-title" data-presentation-title>
+          Denormalization: When and Why It's Useful
+        </h1>
+        <div class="navigation-header__status" aria-label="Current presentation position">
+          <p class="navigation-header__chapter">
+            Chapter: <span data-current-chapter>Loading</span>
+          </p>
+          <p class="navigation-header__counter" data-slide-counter aria-live="polite">
+            -- / --
+          </p>
+        </div>
+        <button type="button" class="overview-trigger" data-overview-trigger>
+          <span aria-hidden="true">▦</span>
+          Overview
+        </button>
+        <div class="presentation-tools__fullscreen">
+          <button type="button" data-fullscreen-button aria-pressed="false">
+            Enter Fullscreen
+          </button>
+          <p data-fullscreen-feedback role="status" aria-live="polite"></p>
+        </div>
+      </header>
+
+      <section
+        id="presentation-stage"
+        class="presentation__stage"
+        data-presentation-stage
+        aria-label="Presentation slide"
+      >
+        <p>Slide content will be loaded here.</p>
+      </section>
+
+      <nav class="presentation-progress" aria-label="Presentation progress">
+        <div class="presentation-progress__segments" data-slide-segments aria-label="Slide navigation"></div>
+        <p class="presentation-progress__feedback" data-progress-feedback aria-live="polite"></p>
+      </nav>
+
+      <footer class="presentation__footer navigation-footer">
+        <button type="button" data-previous-button disabled>
+          <span aria-hidden="true">&larr;</span>
+          Previous
+        </button>
+        <p class="navigation-footer__step" data-step-indicator aria-live="polite">
+          Overview
+        </p>
+        <button type="button" data-next-button disabled>
+          Next
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="navigation-footer__feedback" data-navigation-feedback aria-live="polite"></p>
+      </footer>
+    </main>
+
+    <div class="overview-backdrop" data-overview-backdrop hidden>
+      <section
+        class="overview-dialog"
+        data-overview-dialog
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="overview-title"
+        aria-describedby="overview-subtitle"
+        tabindex="-1"
+      >
+        <header class="overview-dialog__header">
+          <div>
+            <h2 id="overview-title">Presentation Overview</h2>
+            <p id="overview-subtitle" data-overview-subtitle></p>
+          </div>
+          <button type="button" class="overview-dialog__close" data-overview-close aria-label="Close presentation overview">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </header>
+        <p class="overview-dialog__feedback" data-overview-feedback aria-live="polite"></p>
+        <div class="overview-dialog__content" data-overview-content></div>
+      </section>
+    </div>
+  </body>
+</html>

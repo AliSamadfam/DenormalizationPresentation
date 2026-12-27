@@ -1,0 +1,557 @@
+/* Slide 26: reserved for future scoped styling. */
+/* Slide 26 — Applying Denormalization */
+
+#slide-26 {
+  --cyan: #22d3ee;
+  --purple: #a78bfa;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --text: #f1f5f9;
+  --secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #334155;
+  --surface: #111827;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 28px);
+  gap: clamp(8px, 1.2vh, 18px);
+}
+
+#slide-26,
+#slide-26 * {
+  box-sizing: border-box;
+}
+
+#slide-26 [hidden] {
+  display: none !important;
+}
+
+/* Header */
+
+#slide-26 .apply26__header {
+  grid-row: 1;
+}
+
+#slide-26 .apply26__eyebrow {
+  color: var(--cyan);
+  font-size: clamp(10px, .8vw, 14px);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+#slide-26 h1 {
+  margin: 5px 0;
+  color: var(--text);
+  font-size: clamp(28px, 2.8vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+#slide-26 p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.05vw, 19px);
+  line-height: 1.35;
+}
+
+/* Four implementation stages */
+
+#slide-26 .apply26__body {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.1vw, 18px);
+  min-width: 0;
+  min-height: 0;
+}
+
+#slide-26 .apply26__card {
+  --accent: var(--cyan);
+
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 1.1vw, 20px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+#slide-26 .apply26__card:nth-child(2) {
+  --accent: var(--purple);
+}
+
+#slide-26 .apply26__card:nth-child(3) {
+  --accent: var(--amber);
+}
+
+#slide-26 .apply26__card:nth-child(4) {
+  --accent: var(--green);
+}
+
+#slide-26 .apply26__card:has(
+  .apply26__implementation:not([hidden])
+) {
+  border-left-color: var(--accent);
+}
+
+#slide-26 .apply26__card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#slide-26 .apply26__number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(30px, 3.2vw, 54px);
+  aspect-ratio: 1;
+  color: var(--accent);
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: 700 clamp(14px, 1.5vw, 25px) monospace;
+}
+
+#slide-26 .apply26__tag {
+  color: var(--accent);
+  font-size: clamp(8px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+#slide-26 h2 {
+  margin: 3px 0 0;
+  color: var(--text);
+  font-size: clamp(17px, 1.7vw, 30px);
+  line-height: 1.15;
+}
+
+#slide-26 .apply26__card > p {
+  font-size: clamp(11px, .95vw, 17px);
+}
+
+#slide-26 .apply26__content-slot {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+#slide-26 .apply26__implementation {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+#slide-26 .apply26__implementation small {
+  color: var(--muted);
+  font-size: clamp(9px, .8vw, 14px);
+  line-height: 1.25;
+}
+
+/* SQL blocks */
+
+#slide-26 .apply26__sql {
+  padding: clamp(7px, .8vw, 13px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0b1120;
+  min-width: 0;
+}
+
+#slide-26 pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: clamp(11px, 1vw, 17px)/1.35 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#slide-26 pre code {
+  padding: 0;
+  background: transparent;
+  font: inherit;
+}
+
+#slide-26 pre b {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+/* Schema migration */
+
+#slide-26 .apply26__fields {
+  display: grid;
+  grid-template-columns:
+    minmax(0, .8fr)
+    minmax(0, 1fr)
+    minmax(0, 1.2fr);
+
+  gap: 5px;
+}
+
+#slide-26 .apply26__fields code {
+  padding: 7px 4px;
+  color: var(--cyan);
+  background: #1e293b;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  text-align: center;
+  font: clamp(10px, .9vw, 16px) monospace;
+  overflow-wrap: anywhere;
+}
+
+#slide-26 .apply26__fields .apply26__new-field {
+  color: var(--purple);
+  border-color: rgba(167, 139, 250, .4);
+  background: rgba(167, 139, 250, .08);
+}
+
+/* Backfilled records */
+
+#slide-26 .apply26__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(11px, .95vw, 17px);
+}
+
+#slide-26 .apply26__table th,
+#slide-26 .apply26__table td {
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#slide-26 .apply26__table th {
+  color: var(--muted);
+  background: #1e293b;
+  font: 600 .85em monospace;
+}
+
+#slide-26 .apply26__table th:last-child {
+  width: 40%;
+}
+
+#slide-26 .apply26__table td {
+  color: var(--text);
+  background: #0b1120;
+}
+
+#slide-26 .apply26__table .apply26__copied {
+  color: var(--purple);
+  background: rgba(167, 139, 250, .08);
+  font-weight: 600;
+}
+
+/* Synchronization rules */
+
+#slide-26 .apply26__rule {
+  display: grid;
+  gap: 5px;
+  padding: 6px 8px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#slide-26 .apply26__rule > span {
+  color: var(--amber);
+  font-size: clamp(8px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+#slide-26 .apply26__rule > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+
+#slide-26 .apply26__rule strong {
+  color: var(--secondary);
+  font-size: clamp(10px, .95vw, 17px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+#slide-26 .apply26__rule b {
+  color: var(--purple);
+  font-size: clamp(16px, 1.5vw, 26px);
+}
+
+#slide-26 .apply26__transaction-note {
+  padding: 6px 8px;
+  color: var(--green);
+  background: rgba(52, 211, 153, .045);
+  border: 1px solid rgba(52, 211, 153, .25);
+  border-radius: 5px;
+  font-size: clamp(10px, .9vw, 16px);
+  line-height: 1.25;
+}
+
+/* Query comparison */
+
+#slide-26 .apply26__comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#slide-26 .apply26__comparison > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  padding: 7px 9px;
+  background: rgba(52, 211, 153, .045);
+  border: 1px solid rgba(52, 211, 153, .25);
+  border-radius: 6px;
+}
+
+#slide-26 .apply26__comparison strong {
+  color: var(--green);
+  font-size: clamp(24px, 2.5vw, 44px);
+  line-height: 1;
+}
+
+#slide-26 .apply26__comparison span {
+  color: var(--secondary);
+  font-size: clamp(10px, .9vw, 16px);
+}
+
+/* Footer */
+
+#slide-26 .apply26__footer {
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 10px;
+  min-height: clamp(55px, 8vh, 95px);
+}
+
+#slide-26 .apply26__migration-note,
+#slide-26 .apply26__conclusion {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+#slide-26 .apply26__migration-note > span {
+  color: var(--amber);
+  font-size: clamp(9px, .75vw, 13px);
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+#slide-26 .apply26__migration-note p {
+  font-size: clamp(10px, .9vw, 16px);
+}
+
+#slide-26 .apply26__conclusion {
+  border-left: 3px solid var(--green);
+  background: rgba(52, 211, 153, .045);
+}
+
+#slide-26 .apply26__conclusion strong {
+  color: var(--green);
+  font-size: clamp(14px, 1.4vw, 24px);
+}
+
+#slide-26 .apply26__conclusion span {
+  color: var(--secondary);
+  font-size: clamp(10px, .9vw, 16px);
+  line-height: 1.25;
+}
+
+@media (max-height: 800px) {
+  #slide-26 { padding: 10px 14px; gap: 7px; }
+
+  #slide-26 .apply26__card {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  #slide-26 .apply26__implementation { gap: 4px; }
+  #slide-26 .apply26__sql { padding: 6px 8px; }
+
+  #slide-26 pre {
+    font-size: clamp(10px, .9vw, 14px);
+    line-height: 1.25;
+  }
+
+  #slide-26 .apply26__table th,
+  #slide-26 .apply26__table td {
+    padding: 3px 6px;
+  }
+
+  #slide-26 .apply26__rule { padding: 5px 7px; }
+  #slide-26 .apply26__comparison > div { padding: 5px 7px; }
+
+  #slide-26 .apply26__migration-note,
+  #slide-26 .apply26__conclusion {
+    padding: 6px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #slide-26 * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Slide 26 — Final layout fix */
+
+#slide-26 {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+}
+
+#slide-26 .apply26__body {
+  gap: 8px;
+}
+
+#slide-26 .apply26__card {
+  padding: 7px 10px;
+  gap: 4px;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+#slide-26 .apply26__number {
+  width: 30px;
+}
+
+#slide-26 h2 {
+  margin-top: 2px;
+  font-size: clamp(17px, 1.6vw, 28px);
+}
+
+#slide-26 .apply26__content-slot {
+  align-items: start;
+}
+
+#slide-26 .apply26__implementation {
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, .9fr);
+
+  align-items: center;
+  gap: 4px 8px;
+}
+
+#slide-26 .apply26__implementation > small {
+  grid-column: 1 / -1;
+  line-height: 1.15;
+}
+
+#slide-26 .apply26__sql {
+  padding: 5px 7px;
+}
+
+#slide-26 pre {
+  font-size: clamp(10px, .85vw, 15px);
+  line-height: 1.2;
+}
+
+/* Stage 1 */
+
+#slide-26 .apply26__fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+#slide-26 .apply26__fields code {
+  padding: 3px 5px;
+  line-height: 1.15;
+}
+
+/* Stage 2 */
+
+#slide-26 .apply26__table th,
+#slide-26 .apply26__table td {
+  padding: 3px 4px;
+  line-height: 1.15;
+}
+
+/* Stage 3 */
+
+#slide-26 .apply26__card:nth-child(3)
+.apply26__implementation {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#slide-26 .apply26__rule {
+  padding: 4px 6px;
+  gap: 3px;
+}
+
+#slide-26 .apply26__rule > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 5px;
+}
+
+#slide-26 .apply26__rule strong {
+  font-size: clamp(10px, .85vw, 15px);
+  line-height: 1.15;
+}
+
+#slide-26 .apply26__rule b {
+  font-size: 15px;
+}
+
+#slide-26 .apply26__transaction-note {
+  grid-column: 1 / -1;
+  padding: 4px 6px;
+  line-height: 1.15;
+}
+
+/* Stage 4 */
+
+#slide-26 .apply26__comparison {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+#slide-26 .apply26__comparison > div {
+  padding: 4px 6px;
+  gap: 5px;
+}
+
+#slide-26 .apply26__comparison strong {
+  font-size: clamp(20px, 2vw, 35px);
+}
+
+#slide-26 .apply26__footer {
+  min-height: 50px;
+}
+
+#slide-26 .apply26__migration-note,
+#slide-26 .apply26__conclusion {
+  padding: 5px 8px;
+  gap: 3px;
+}

@@ -1,0 +1,168 @@
+<article
+  class="slide"
+  id="slide-04"
+  data-slide-root
+  data-slide-id="04"
+  data-chapter="Understanding the Problem"
+>
+  <header class="schema04__header">
+    <h1 class="slide-heading">The Normalized Database Structure</h1>
+    <p class="schema04__subtitle">Separate entities. Connected through keys.</p>
+  </header>
+
+  <section class="schema04__diagram" data-animation="stagger" aria-label="Simplified normalized e-commerce database schema">
+    <div class="schema04__table schema04__table--customers" aria-label="Customers table">
+      <h2 class="schema04__table-name">Customers</h2>
+      <div class="schema04__fields">
+        <div class="schema04__field">
+          <span class="schema04__field-name">customer_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">customer_name</span>
+          <span class="schema04__field-type">VARCHAR</span>
+        </div>
+      </div>
+      <div class="schema04__sample" aria-label="Customers sample records">
+        <div class="schema04__sample-row schema04__sample-row--related" data-step="3" data-animation="fade-in">
+          <span>1</span><span>Ali</span>
+        </div>
+        <div class="schema04__sample-row" data-step="3" data-animation="fade-in">
+          <span>2</span><span>Sahel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schema04__table schema04__table--orders" aria-label="Orders table">
+      <h2 class="schema04__table-name">Orders</h2>
+      <div class="schema04__fields">
+        <div class="schema04__field">
+          <span class="schema04__field-name">order_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">customer_id <span class="schema04__key schema04__key--foreign" data-step="2" data-animation="highlight">FK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+      </div>
+      <div class="schema04__sample" aria-label="Orders sample record">
+        <div class="schema04__sample-row schema04__sample-row--related" data-step="3" data-animation="fade-in">
+          <span>1042</span><span>1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schema04__table schema04__table--items" aria-label="Order_Items table">
+      <div class="schema04__table-title">
+        <h2 class="schema04__table-name">Order_Items</h2>
+        <span class="schema04__composite-note" data-step="1" data-animation="fade-in">
+          Composite PK: order_id + product_id
+        </span>
+      </div>
+      <div class="schema04__fields">
+        <div class="schema04__field">
+          <span class="schema04__field-name">order_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span><span class="schema04__key schema04__key--foreign" data-step="2" data-animation="highlight">FK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">product_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span><span class="schema04__key schema04__key--foreign" data-step="2" data-animation="highlight">FK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">quantity</span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">unit_price</span>
+          <span class="schema04__field-type">DECIMAL</span>
+        </div>
+      </div>
+      <div class="schema04__sample" aria-label="Order_Items sample record">
+        <div class="schema04__sample-row schema04__sample-row--related" data-step="3" data-animation="fade-in">
+          <span>1042</span><span>301</span><span>2</span><span>60.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schema04__table schema04__table--payments" aria-label="Payments table">
+      <h2 class="schema04__table-name">Payments</h2>
+      <div class="schema04__fields">
+        <div class="schema04__field">
+          <span class="schema04__field-name">payment_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">order_id <span class="schema04__key schema04__key--foreign" data-step="2" data-animation="highlight">FK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">amount</span>
+          <span class="schema04__field-type">DECIMAL</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">status</span>
+          <span class="schema04__field-type">VARCHAR</span>
+        </div>
+      </div>
+      <div class="schema04__sample" aria-label="Payments sample record">
+        <div class="schema04__sample-row schema04__sample-row--related" data-step="3" data-animation="fade-in">
+          <span>501</span><span>1042</span><span>120.00</span><span>Paid</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schema04__table schema04__table--products" aria-label="Products table">
+      <h2 class="schema04__table-name">Products</h2>
+      <div class="schema04__fields">
+        <div class="schema04__field">
+          <span class="schema04__field-name">product_id <span class="schema04__key schema04__key--primary" data-step="1" data-animation="highlight">PK</span></span>
+          <span class="schema04__field-type">INT</span>
+        </div>
+        <div class="schema04__field">
+          <span class="schema04__field-name">product_name</span>
+          <span class="schema04__field-type">VARCHAR</span>
+        </div>
+      </div>
+      <div class="schema04__sample" aria-label="Products sample record">
+        <div class="schema04__sample-row schema04__sample-row--related" data-step="3" data-animation="fade-in">
+          <span>301</span><span>Wireless Headphones</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="schema04__connections"
+      data-step="2"
+      data-animation="draw-line"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="schema04__relationship" d="M 286 70 H 356" pathLength="1" />
+        <path class="schema04__relationship" d="M 644 70 H 714" pathLength="1" />
+        <path class="schema04__relationship" d="M 857 302 V 258" pathLength="1" />
+        <path class="schema04__relationship" d="M 500 258 V 302" pathLength="1" />
+        <text class="schema04__cardinality" x="290" y="61">1</text>
+        <text class="schema04__cardinality" x="340" y="61">N</text>
+        <text class="schema04__cardinality" x="648" y="61">1</text>
+        <text class="schema04__cardinality" x="698" y="61">N</text>
+        <text class="schema04__cardinality" x="868" y="276">1</text>
+        <text class="schema04__cardinality" x="868" y="296">N</text>
+        <text class="schema04__cardinality" x="511" y="276">1</text>
+        <text class="schema04__cardinality" x="511" y="296">N</text>
+      </svg>
+    </div>
+  </section>
+
+  <footer class="schema04__footer">
+    <section class="schema04__explanation" aria-label="Schema explanation">
+      <p data-step="1" data-animation="fade-in">Primary keys uniquely identify records.</p>
+      <p data-step="2" data-animation="fade-in">Foreign keys connect related records across tables.</p>
+      <p data-step="3" data-animation="slide-up">Each entity stores its own facts, while relationships connect the data.</p>
+    </section>
+    <ul class="schema04__legend" aria-label="Database key legend">
+      <li data-step="1" data-animation="fade-in"><span class="schema04__key schema04__key--primary">PK</span> Primary Key</li>
+      <li data-step="2" data-animation="fade-in"><span class="schema04__key schema04__key--foreign">FK</span> Foreign Key</li>
+      <li data-step="2" data-animation="fade-in"><span class="schema04__legend-relation">1:N</span> One-to-Many</li>
+    </ul>
+  </footer>
+</article>

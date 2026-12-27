@@ -1,0 +1,126 @@
+<article
+  class="slide"
+  id="slide-07"
+  data-slide-root
+  data-slide-id="07"
+  data-chapter="Understanding Normalization &amp; Denormalization"
+>
+  <div class="anomaly07__state-markers" aria-hidden="true">
+    <span class="anomaly07__marker anomaly07__marker--update" data-step="1"></span>
+    <span class="anomaly07__marker anomaly07__marker--insertion" data-step="2"></span>
+    <span class="anomaly07__marker anomaly07__marker--deletion" data-step="3"></span>
+    <span class="anomaly07__marker anomaly07__marker--summary" data-step="4"></span>
+  </div>
+
+  <header class="anomaly07__header">
+    <h1 class="slide-heading">Database Anomalies</h1>
+    <p class="anomaly07__subtitle">Poorly structured data can cause unexpected problems during everyday operations.</p>
+    <div class="anomaly07__indicators" aria-label="Anomaly examples">
+      <span class="anomaly07__indicator anomaly07__indicator--update">Update</span>
+      <span class="anomaly07__indicator anomaly07__indicator--insertion">Insertion</span>
+      <span class="anomaly07__indicator anomaly07__indicator--deletion">Deletion</span>
+    </div>
+  </header>
+
+  <main class="anomaly07__simulation" aria-label="Database operation simulation">
+    <section class="anomaly07__table-panel" aria-label="Customer_Orders database table">
+      <table class="database-table anomaly07__table">
+        <caption>Customer_Orders</caption>
+        <thead>
+          <tr>
+            <th scope="col">order_id <span class="anomaly07__pk-badge">PK</span></th>
+            <th scope="col">customer_id</th>
+            <th scope="col">customer_name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="anomaly07__row anomaly07__row--customer-one">
+            <td>1042</td><td>1</td>
+            <td class="anomaly07__name anomaly07__name--modified"><span class="anomaly07__original-name">Ali</span><span class="anomaly07__updated-name">Ali Reza</span></td>
+          </tr>
+          <tr class="anomaly07__row anomaly07__row--customer-one">
+            <td>1043</td><td>1</td><td class="anomaly07__name">Ali</td>
+          </tr>
+          <tr class="anomaly07__row anomaly07__row--sahel">
+            <td>1044</td><td>2</td><td class="anomaly07__name">Sahel<span class="anomaly07__deleted-label">Deleted</span></td>
+          </tr>
+          <tr class="anomaly07__row anomaly07__row--customer-one">
+            <td>1045</td><td>1</td><td class="anomaly07__name">Ali</td>
+          </tr>
+          <tr class="anomaly07__row anomaly07__row--sahel">
+            <td>1046</td><td>2</td><td class="anomaly07__name">Sahel<span class="anomaly07__deleted-label">Deleted</span></td>
+          </tr>
+          <tr class="anomaly07__candidate-row">
+            <td><span class="anomaly07__missing-id">—</span></td>
+            <td>3</td>
+            <td>New Customer</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="anomaly07__table-status" aria-live="polite">
+        <p class="anomaly07__status-default">5 stored records · order_id is required</p>
+        <p class="anomaly07__status-update">3 records reference customer_id 1</p>
+        <p class="anomaly07__status-insertion"><span>Missing required order_id</span><b>Insertion rejected</b></p>
+        <p class="anomaly07__status-deletion"><span>2 orders removed</span><b>Customer information also lost</b></p>
+        <p class="anomaly07__status-summary">Original five-record relation</p>
+      </div>
+    </section>
+
+    <section class="anomaly07__operation-panel" aria-label="Current operation">
+      <div class="anomaly07__intro-state">
+        <p class="anomaly07__intro-statement">One table stores two different kinds of facts.</p>
+        <div class="anomaly07__fact-labels">
+          <span class="anomaly07__fact-label anomaly07__fact-label--customer">Customer information</span>
+          <span class="anomaly07__fact-label anomaly07__fact-label--order">Order information</span>
+        </div>
+      </div>
+
+      <section class="anomaly07__operation anomaly07__update-state" data-step="1" data-animation="fade-in" aria-label="Update anomaly operation">
+        <h2>Update Anomaly</h2>
+        <p class="anomaly07__operation-description">Change Ali's customer name.</p>
+        <pre class="anomaly07__sql"><code>UPDATE Customer_Orders
+SET customer_name = 'Ali Reza'
+WHERE order_id = 1042;</code></pre>
+        <p class="anomaly07__warning">Same customer ID. Different customer names.</p>
+      </section>
+
+      <section class="anomaly07__operation anomaly07__insert-state" data-step="2" data-animation="fade-in" aria-label="Insertion anomaly operation">
+        <h2>Insertion Anomaly</h2>
+        <p class="anomaly07__operation-description">Register a new customer without creating an order.</p>
+        <p class="anomaly07__candidate-customer"><span>Customer ID: <b>3</b></span><span>Customer Name: <b>New Customer</b></span></p>
+        <pre class="anomaly07__sql"><code>INSERT INTO Customer_Orders
+    (customer_id, customer_name)
+VALUES (3, 'New Customer');</code></pre>
+        <p class="anomaly07__assumption">Assumes order_id is required with no generated default.</p>
+      </section>
+
+      <section class="anomaly07__operation anomaly07__delete-state" data-step="3" data-animation="fade-in" aria-label="Deletion anomaly operation">
+        <h2>Deletion Anomaly</h2>
+        <p class="anomaly07__operation-description">Delete Sahel's last remaining order records.</p>
+        <pre class="anomaly07__sql"><code>DELETE FROM Customer_Orders
+WHERE customer_id = 2;</code></pre>
+        <p class="anomaly07__warning anomaly07__warning--deleted">No separate Customers record exists for Sahel in this relation.</p>
+      </section>
+
+      <section class="anomaly07__summary-state" data-step="4" data-animation="fade-in" aria-label="Anomaly summary">
+        <div class="anomaly07__summary-row"><b>Update Anomaly</b><span>Inconsistent copies of the same fact.</span></div>
+        <div class="anomaly07__summary-row"><b>Insertion Anomaly</b><span>Independent facts cannot be stored independently.</span></div>
+        <div class="anomaly07__summary-row"><b>Deletion Anomaly</b><span>Removing one fact unintentionally removes another.</span></div>
+        <div class="anomaly07__mini-relation" aria-label="Customers one-to-many Orders">
+          <span>Customers (1)</span>
+          <svg viewBox="0 0 150 20" aria-hidden="true"><path d="M 4 10 H 142 M 134 3 L 142 10 L 134 17" /></svg>
+          <span>(N) Orders</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="anomaly07__footer" aria-live="polite">
+    <p class="anomaly07__explanation anomaly07__explanation--update" data-step="1" data-animation="slide-up">Updating only some copies creates inconsistent customer information.</p>
+    <p class="anomaly07__explanation anomaly07__explanation--insertion" data-step="2" data-animation="slide-up">A customer cannot be represented independently without a valid order record.</p>
+    <p class="anomaly07__explanation anomaly07__explanation--deletion" data-step="3" data-animation="slide-up">Deleting the final related records also removes the only stored information about that customer.</p>
+    <div class="anomaly07__conclusion" data-step="4" data-animation="fade-in">
+      <p>Normalization helps prevent these anomalies by separating independent facts.</p>
+    </div>
+  </footer>
+</article>

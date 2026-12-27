@@ -1,0 +1,248 @@
+<article
+  class="slide dup11"
+  id="slide-11"
+  data-slide-root
+  data-slide-id="11"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="dup11__header">
+    <span class="dup11__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+
+    <h1>Data Duplication</h1>
+
+    <p>
+      Store frequently accessed attributes in multiple
+      locations to simplify read queries.
+    </p>
+  </header>
+
+  <!-- Engine-managed state markers -->
+  <span class="dup11__marker--copy" data-step="1"></span>
+  <span class="dup11__marker--update" data-step="2"></span>
+  <span class="dup11__marker--sync" data-step="3"></span>
+
+  <div class="dup11__body">
+
+    <!-- Authoritative source -->
+    <section class="dup11__panel dup11__source">
+
+      <div class="dup11__panel-header">
+        <span class="dup11__tag">AUTHORITATIVE SOURCE</span>
+        <h2>Customers</h2>
+        <p>Original customer information</p>
+      </div>
+
+      <table class="dup11__table">
+        <thead>
+          <tr>
+            <th>customer_id</th>
+            <th>customer_name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="dup11__selected">
+            <td>1</td>
+            <td class="dup11__source-name">
+              <span class="dup11__source-old">Ali</span>
+              <span class="dup11__source-new">Ali Reza</span>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Sahel</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="dup11__source-note">
+        <span class="dup11__dot"></span>
+        Single authoritative source
+      </div>
+
+      <div class="dup11__operation-slot">
+        <div
+          class="dup11__operation"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="dup11__operation-label">
+            UPDATE CUSTOMER
+          </span>
+
+          <pre><code><b>UPDATE</b> Customers
+<b>SET</b> customer_name = 'Ali Reza'
+<b>WHERE</b> customer_id = 1;</code></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Data propagation corridor -->
+    <div class="dup11__transfer">
+
+      <div
+        class="dup11__transfer-content"
+        data-step="1"
+        data-animation="fade-in"
+      >
+        <span class="dup11__transfer-label">
+          <span class="dup11__copy-text">COPY</span>
+          <span class="dup11__update-text">STALE</span>
+          <span class="dup11__sync-text">SYNC</span>
+        </span>
+
+        <div class="dup11__flow">
+          <span class="dup11__flow-line"></span>
+          <span class="dup11__flow-arrow"></span>
+        </div>
+
+        <span class="dup11__transfer-caption">
+          customer_name
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Denormalized records -->
+    <section class="dup11__panel dup11__destination">
+
+      <div class="dup11__panel-header">
+        <span class="dup11__tag">DENORMALIZED DATA</span>
+        <h2>Orders</h2>
+        <p>Customer names stored alongside orders</p>
+      </div>
+
+      <table class="dup11__table dup11__orders">
+        <thead>
+          <tr>
+            <th>order_id</th>
+            <th>customer_id</th>
+            <th class="dup11__copy-column">customer_name</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1042</td>
+            <td>1</td>
+            <td class="dup11__copy-column dup11__ali-copy">
+              <span class="dup11__pending">—</span>
+              <span class="dup11__copy-old">Ali</span>
+              <span class="dup11__copy-new">Ali Reza</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>1043</td>
+            <td>1</td>
+            <td class="dup11__copy-column dup11__ali-copy">
+              <span class="dup11__pending">—</span>
+              <span class="dup11__copy-old">Ali</span>
+              <span class="dup11__copy-new">Ali Reza</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>1044</td>
+            <td>2</td>
+            <td class="dup11__copy-column">
+              <span class="dup11__pending">—</span>
+              <span class="dup11__copy-value">Sahel</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>1045</td>
+            <td>1</td>
+            <td class="dup11__copy-column dup11__ali-copy">
+              <span class="dup11__pending">—</span>
+              <span class="dup11__copy-old">Ali</span>
+              <span class="dup11__copy-new">Ali Reza</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>1046</td>
+            <td>2</td>
+            <td class="dup11__copy-column">
+              <span class="dup11__pending">—</span>
+              <span class="dup11__copy-value">Sahel</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="dup11__status-slot">
+
+        <div class="dup11__status dup11__status--initial">
+          Copied values not populated yet
+        </div>
+
+        <div class="dup11__status dup11__status--copied">
+          <span>✓</span>
+          Customer names available without a JOIN
+        </div>
+
+        <div class="dup11__status dup11__status--stale">
+          <span>!</span>
+          3 stale copies of the customer name
+        </div>
+
+        <div class="dup11__status dup11__status--synced">
+          <span>✓</span>
+          All affected copies synchronized
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="dup11__footer">
+
+    <div class="dup11__message">
+
+      <p class="dup11__message--initial">
+        A customer name is a candidate for controlled duplication.
+      </p>
+
+      <p class="dup11__message--copied">
+        The order table can now provide customer names directly.
+      </p>
+
+      <p class="dup11__message--stale">
+        Updating the original record leaves duplicated values outdated.
+      </p>
+
+      <p class="dup11__message--synced">
+        Changes must also be propagated to the affected copies.
+      </p>
+
+    </div>
+
+    <div class="dup11__conclusion-slot">
+
+      <div
+        class="dup11__conclusion"
+        data-step="4"
+        data-animation="fade-in"
+      >
+        <div>
+          <span class="dup11__benefit-label">BENEFIT</span>
+          <strong>Fewer JOINs for Selected Reads</strong>
+        </div>
+
+        <div>
+          <span class="dup11__cost-label">TRADE-OFF</span>
+          <strong>Additional Updates and Consistency Costs</strong>
+        </div>
+      </div>
+
+    </div>
+
+  </footer>
+
+</article>

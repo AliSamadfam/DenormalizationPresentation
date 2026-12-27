@@ -1,0 +1,147 @@
+<article
+  class="slide emb14"
+  id="slide-14"
+  data-slide-root
+  data-slide-id="14"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="emb14__header">
+    <span class="emb14__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+    <h1>Data Embedding</h1>
+    <p>Store related information together inside a single document.</p>
+  </header>
+
+  <div class="emb14__body">
+
+    <!-- Referenced documents -->
+    <section class="emb14__panel">
+      <header>
+        <span class="emb14__tag">REFERENCED MODEL</span>
+        <h2>Separate Documents</h2>
+        <p>Related information is stored independently.</p>
+      </header>
+
+      <div class="emb14__documents">
+
+        <div class="emb14__document">
+          <span class="emb14__doc-title">orders</span>
+          <pre><code>{
+  <i>"_id"</i>: <em>1042</em>,
+  <i>"customer_id"</i>: <em>1</em>,
+  <i>"product_id"</i>: <em>301</em>,
+  <i>"quantity"</i>: <em>2</em>
+}</code></pre>
+        </div>
+
+        <div class="emb14__references">
+          <span>customer_id → 1</span>
+          <span>product_id → 301</span>
+        </div>
+
+        <div class="emb14__related">
+          <div class="emb14__document">
+            <span class="emb14__doc-title">customers</span>
+            <pre><code>{
+  <i>"_id"</i>: <em>1</em>,
+  <i>"name"</i>: <b>"Ali"</b>
+}</code></pre>
+          </div>
+
+          <div class="emb14__document">
+            <span class="emb14__doc-title">products</span>
+            <pre><code>{
+  <i>"_id"</i>: <em>301</em>,
+  <i>"name"</i>: <b>"Headphones"</b>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="emb14__note-slot">
+        <div class="emb14__note" data-step="1" data-animation="fade-in">
+          Related data must be resolved through references.
+        </div>
+      </div>
+    </section>
+
+    <!-- Transformation -->
+    <div class="emb14__transition">
+      <div data-step="2" data-animation="fade-in">
+        <span class="emb14__arrow">→</span>
+        <strong>EMBED</strong>
+        <small>Related data</small>
+      </div>
+    </div>
+
+    <!-- Embedded document -->
+    <section class="emb14__panel emb14__embedded">
+      <header>
+        <span class="emb14__tag">EMBEDDED MODEL</span>
+        <h2>One Document</h2>
+        <p>Frequently accessed information is stored together.</p>
+      </header>
+
+      <div class="emb14__destination">
+
+        <div class="emb14__placeholder">
+          <span>{ }</span>
+          <p>Embed related information</p>
+        </div>
+
+        <div
+          class="emb14__document emb14__final-document"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span class="emb14__doc-title">orders</span>
+
+         <pre><code>{
+  <i>"_id"</i>: <em>1042</em>,
+  <span class="emb14__nested"><i>"customer"</i>: {
+    <i>"id"</i>: <em>1</em>, <i>"name"</i>: <b>"Ali"</b>
+  },</span>
+  <span class="emb14__nested"><i>"product"</i>: {
+    <i>"id"</i>: <em>301</em>, <i>"name"</i>: <b>"Headphones"</b>
+  },</span>
+  <i>"quantity"</i>: <em>2</em>
+}</code></pre>
+        </div>
+
+      </div>
+
+      <div class="emb14__note-slot">
+        <div class="emb14__note" data-step="2" data-animation="fade-in">
+          Retrieve the required information from one order document.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="emb14__footer">
+    <div
+      class="emb14__conclusion"
+      data-step="3"
+      data-animation="fade-in"
+    >
+      <div>
+        <span class="emb14__benefit">BENEFIT</span>
+        <strong>Data Locality</strong>
+        <p>Related information can be retrieved together.</p>
+      </div>
+
+      <div>
+        <span class="emb14__cost">TRADE-OFF</span>
+        <strong>Larger Documents</strong>
+        <p>Repeated mutable data may require synchronization.</p>
+      </div>
+
+      <div>
+        <span class="emb14__usage">BEST FIT</span>
+        <strong>Bounded Related Data</strong>
+        <p>Information commonly accessed as a single unit.</p>
+      </div>
+    </div>
+  </footer>
+</article>

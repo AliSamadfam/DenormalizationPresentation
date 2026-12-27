@@ -1,0 +1,207 @@
+<article
+  class="slide star15"
+  id="slide-15"
+  data-slide-root
+  data-slide-id="15"
+  data-chapter="Denormalization Techniques"
+>
+  <header class="star15__header">
+    <span class="star15__eyebrow">
+      CHAPTER 03 — DENORMALIZATION TECHNIQUES
+    </span>
+    <h1>Star Schema</h1>
+    <p>Organize analytical data around a central fact table and descriptive dimensions.</p>
+  </header>
+
+  <div class="star15__body">
+
+    <!-- Star schema diagram -->
+    <section class="star15__diagram">
+
+      <!-- Top dimension -->
+      <div class="star15__node star15__date">
+        <div
+          class="star15__dimension"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="star15__table-type">DIMENSION</span>
+          <h3>Dim_Date</h3>
+          <div><b>PK</b> date_id</div>
+          <div>day · month · year</div>
+        </div>
+      </div>
+
+      <!-- Left dimension -->
+      <div class="star15__node star15__customer">
+        <div
+          class="star15__dimension"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="star15__table-type">DIMENSION</span>
+          <h3>Dim_Customer</h3>
+          <div><b>PK</b> customer_id</div>
+          <div>customer_name</div>
+          <div>city · country</div>
+        </div>
+      </div>
+
+      <!-- Central fact table -->
+      <div class="star15__fact">
+        <span class="star15__table-type">FACT TABLE</span>
+        <h2>Fact_Sales</h2>
+
+        <div class="star15__keys">
+          <div><b>FK</b> date_id</div>
+          <div><b>FK</b> customer_id</div>
+          <div><b>FK</b> product_id</div>
+          <div><b>FK</b> store_id</div>
+        </div>
+
+        <div class="star15__measures">
+          <span>MEASURES</span>
+          <div>quantity</div>
+          <div>sales_amount</div>
+        </div>
+
+        <small>Grain: one row per order line</small>
+      </div>
+
+      <!-- Right dimension -->
+      <div class="star15__node star15__product">
+        <div
+          class="star15__dimension"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="star15__table-type">DIMENSION</span>
+          <h3>Dim_Product</h3>
+          <div><b>PK</b> product_id</div>
+          <div>product_name</div>
+          <div class="star15__flattened">
+            category · brand
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom dimension -->
+      <div class="star15__node star15__store">
+        <div
+          class="star15__dimension"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span class="star15__table-type">DIMENSION</span>
+          <h3>Dim_Store</h3>
+          <div><b>PK</b> store_id</div>
+          <div>store_name · region</div>
+        </div>
+      </div>
+
+      <!-- Connectors in dedicated grid cells -->
+      <div class="star15__connector star15__connector--top">
+        <div data-step="1" class="star15__vertical-line"></div>
+      </div>
+
+      <div class="star15__connector star15__connector--left">
+        <div data-step="1" class="star15__horizontal-line"></div>
+      </div>
+
+      <div class="star15__connector star15__connector--right">
+        <div data-step="1" class="star15__horizontal-line"></div>
+      </div>
+
+      <div class="star15__connector star15__connector--bottom">
+        <div data-step="1" class="star15__vertical-line"></div>
+      </div>
+
+    </section>
+
+    <!-- Analytical example -->
+    <aside class="star15__analysis">
+      <header>
+        <span class="star15__tag">ANALYTICAL WORKLOAD</span>
+        <h2>Sales Analysis</h2>
+        <p>How much revenue did each product category generate?</p>
+      </header>
+
+      <div class="star15__query-slot">
+        <div
+          class="star15__query"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>ANALYTICAL QUERY</span>
+          <pre><code><b>SELECT</b> p.category,
+       <b>SUM</b>(f.sales_amount)
+<b>FROM</b> Fact_Sales f
+<b>JOIN</b> Dim_Product p
+  <b>ON</b> f.product_id = p.product_id
+<b>GROUP BY</b> p.category;</code></pre>
+        </div>
+      </div>
+
+      <div class="star15__chart-slot">
+        <div
+          class="star15__chart"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="star15__chart-title">ILLUSTRATIVE REVENUE</span>
+
+          <div class="star15__bar-row">
+            <div>
+              <span>Electronics</span>
+              <strong>$8,400</strong>
+            </div>
+            <div class="star15__track">
+              <span style="--bar-width: 84%"></span>
+            </div>
+          </div>
+
+          <div class="star15__bar-row">
+            <div>
+              <span>Accessories</span>
+              <strong>$5,600</strong>
+            </div>
+            <div class="star15__track">
+              <span style="--bar-width: 56%"></span>
+            </div>
+          </div>
+
+          <div class="star15__bar-row">
+            <div>
+              <span>Home</span>
+              <strong>$3,200</strong>
+            </div>
+            <div class="star15__track">
+              <span style="--bar-width: 32%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="star15__footer">
+    <div
+      class="star15__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <div>
+        <span class="star15__benefit">BENEFIT</span>
+        <strong>Simpler Analytical Queries</strong>
+        <p>Descriptive attributes are grouped into dimensions.</p>
+      </div>
+
+      <div>
+        <span class="star15__cost">TRADE-OFF</span>
+        <strong>Redundancy and ETL Maintenance</strong>
+        <p>Repeated attributes and dimension changes must be managed.</p>
+      </div>
+    </div>
+  </footer>
+</article>

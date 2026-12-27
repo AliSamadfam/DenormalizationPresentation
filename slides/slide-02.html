@@ -1,0 +1,220 @@
+<article
+  class="slide"
+  id="slide-02"
+  data-slide-root
+  data-slide-id="02"
+  data-chapter="Understanding the Problem"
+>
+  <header class="slide-02__header">
+    <h1 class="slide-heading">A Real-World Problem</h1>
+    <p class="slide-02__subtitle">One order. Multiple sources of data.</p>
+  </header>
+
+  <section class="slide-02__content" aria-label="Order summary and database sources">
+    <section class="order-summary" aria-labelledby="slide-02-order-title">
+      <header class="order-summary__header">
+        <div>
+          <p class="order-summary__eyebrow">ORDER DETAILS</p>
+          <h2 id="slide-02-order-title">Order: #1042</h2>
+        </div>
+        <span class="order-summary__status">Paid</span>
+      </header>
+
+      <dl class="order-summary__details">
+        <div class="order-summary__row">
+          <dt>Customer</dt>
+          <dd>
+            Ali
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Customers
+            </span>
+          </dd>
+        </div>
+        <div class="order-summary__row">
+          <dt>Product</dt>
+          <dd>
+            Wireless Headphones
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Products
+            </span>
+          </dd>
+        </div>
+        <div class="order-summary__row">
+          <dt>Quantity</dt>
+          <dd>
+            2
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Order_Items
+            </span>
+          </dd>
+        </div>
+        <div class="order-summary__row">
+          <dt>Unit Price</dt>
+          <dd>
+            $60.00
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Order_Items
+            </span>
+          </dd>
+        </div>
+        <div class="order-summary__row order-summary__row--total">
+          <dt>Total</dt>
+          <dd>
+            $120.00
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Quantity × Unit Price
+            </span>
+          </dd>
+        </div>
+        <div class="order-summary__row">
+          <dt>Payment Status</dt>
+          <dd>
+            <span class="order-summary__paid">Paid</span>
+            <span class="order-summary__source" data-step="2" data-animation="highlight">
+              ← Payments
+            </span>
+          </dd>
+        </div>
+      </dl>
+      <p class="order-summary__number-source" data-step="2" data-animation="highlight">
+        Order number ← Orders
+      </p>
+    </section>
+
+    <section class="database-perspective" aria-label="Database records behind the order">
+      <div class="database-perspective__heading">
+        <h2 data-step="1" data-animation="fade-in">Where does this data come from?</h2>
+      </div>
+
+      <p class="database-perspective__placeholder">Behind the scenes...</p>
+
+      <div class="database-perspective__graph">
+        <div
+          class="database-perspective__relationships"
+          data-step="1"
+          data-animation="fade-in"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 600 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+            </defs>
+            <path
+              class="database-perspective__relationship"
+              d="M 280 58 H 320"
+              pathLength="1"
+            />
+            <path
+              class="database-perspective__relationship"
+              d="M 460 116 V 146 H 402 V 158"
+              pathLength="1"
+            />
+            <path
+              class="database-perspective__relationship"
+              d="M 120 222 H 74 V 324 H 280"
+              pathLength="1"
+            />
+            <path
+              class="database-perspective__relationship"
+              d="M 600 58 H 590 V 324 H 600"
+              pathLength="1"
+            />
+          </svg>
+        </div>
+
+        <div class="database-perspective__cards" data-animation="stagger">
+          <article
+            class="schema-card schema-card--customers"
+            aria-label="Customers table"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <h3>Customers</h3>
+            <div class="schema-card__columns">
+              <span>customer_id</span><span>customer_name</span>
+            </div>
+            <div class="schema-card__record schema-card__record--selected">
+              <span>1</span><span>Ali</span>
+              <span class="schema-card__record-focus schema-card__record-focus--customer" data-step="2" data-animation="highlight" aria-hidden="true"></span>
+            </div>
+            <div class="schema-card__record schema-card__record--unrelated">
+              <span>2</span><span>Sahel</span>
+            </div>
+          </article>
+
+          <article
+            class="schema-card schema-card--orders"
+            aria-label="Orders table"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <h3>Orders</h3>
+            <div class="schema-card__columns">
+              <span>order_id</span><span>customer_id</span>
+            </div>
+            <div class="schema-card__record">
+              <span>1042</span><span>1</span>
+              <span class="schema-card__record-focus schema-card__record-focus--orders" data-step="2" data-animation="highlight" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article
+            class="schema-card schema-card--items"
+            aria-label="Order Items table"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <h3>Order_Items</h3>
+            <div class="schema-card__columns schema-card__columns--items">
+              <span>order_id</span><span>product_id</span><span>quantity</span><span>unit_price</span>
+            </div>
+            <div class="schema-card__record schema-card__record--items">
+              <span>1042</span><span>301</span><span>2</span><span>60.00</span>
+              <span class="schema-card__record-focus schema-card__record-focus--items" data-step="2" data-animation="highlight" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article
+            class="schema-card schema-card--products"
+            aria-label="Products table"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <h3>Products</h3>
+            <div class="schema-card__columns">
+              <span>product_id</span><span>product_name</span>
+            </div>
+            <div class="schema-card__record">
+              <span>301</span><span>Wireless Headphones</span>
+              <span class="schema-card__record-focus schema-card__record-focus--products" data-step="2" data-animation="highlight" aria-hidden="true"></span>
+            </div>
+          </article>
+
+          <article
+            class="schema-card schema-card--payments"
+            aria-label="Payments table"
+            data-step="1"
+            data-animation="fade-in"
+          >
+            <h3>Payments</h3>
+            <div class="schema-card__columns schema-card__columns--payments">
+              <span>payment_id</span><span>order_id</span><span>amount</span><span>status</span>
+            </div>
+            <div class="schema-card__record schema-card__record--payments">
+              <span>501</span><span>1042</span><span>120.00</span><span>Paid</span>
+              <span class="schema-card__record-focus schema-card__record-focus--payments" data-step="2" data-animation="highlight" aria-hidden="true"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="slide-02__messages" aria-label="Presentation message">
+    <p class="slide-02__key-statement" data-step="2" data-animation="fade-in">
+      A simple user interface can hide a complex data retrieval process.
+    </p>
+    <p class="slide-02__final-question" data-step="3" data-animation="slide-up">
+      What happens when this operation is repeated thousands of times?
+    </p>
+  </section>
+</article>

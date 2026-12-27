@@ -1,0 +1,275 @@
+<article
+  class="slide useful19"
+  id="slide-19"
+  data-slide-root
+  data-slide-id="19"
+  data-chapter="Benefits, Risks &amp; Best Practices"
+>
+  <header class="useful19__header">
+    <span class="useful19__eyebrow">
+      CHAPTER 04 — BENEFITS, RISKS &amp; BEST PRACTICES
+    </span>
+
+    <h1>When Is Denormalization Useful?</h1>
+
+    <p>
+      The strongest use cases share predictable access patterns
+      and measurable performance needs.
+    </p>
+  </header>
+
+  <div class="useful19__body">
+
+    <!-- Read-heavy workloads -->
+    <section class="useful19__card">
+
+      <div class="useful19__card-heading">
+        <span class="useful19__number">01</span>
+        <span class="useful19__category">WORKLOAD</span>
+      </div>
+
+      <h2>Read-Heavy Workloads</h2>
+
+      <p>
+        The same information is retrieved much more
+        frequently than it is modified.
+      </p>
+
+      <div class="useful19__visual">
+
+        <div
+          class="useful19__workload"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <div class="useful19__ratio">
+            <div>
+              <strong>900</strong>
+              <span>Reads / min</span>
+            </div>
+
+            <div>
+              <strong>100</strong>
+              <span>Writes / min</span>
+            </div>
+          </div>
+
+          <div class="useful19__bar">
+            <span class="useful19__reads"></span>
+            <span class="useful19__writes"></span>
+          </div>
+
+          <small>Illustrative workload · 90% reads</small>
+        </div>
+
+      </div>
+
+      <div class="useful19__example-slot">
+        <div
+          class="useful19__example"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <span>EXAMPLE</span>
+          <strong>E-commerce product catalogs</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Repeated expensive queries -->
+    <section class="useful19__card">
+
+      <div class="useful19__card-heading">
+        <span class="useful19__number">02</span>
+        <span class="useful19__category">QUERY COST</span>
+      </div>
+
+      <h2>Repeated Expensive Queries</h2>
+
+      <p>
+        Frequent requests perform the same costly
+        JOINs or aggregate calculations.
+      </p>
+
+      <div class="useful19__visual">
+
+        <div
+          class="useful19__query-flow"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <div class="useful19__query">
+            <code>JOIN + GROUP BY + SUM</code>
+          </div>
+
+          <span class="useful19__arrow">↓</span>
+
+          <div class="useful19__stored">
+            <strong>Stored Result</strong>
+            <code>Customer_Stats</code>
+          </div>
+
+          <span class="useful19__arrow">↓</span>
+
+          <div class="useful19__reused">
+            Reuse across frequent reads
+          </div>
+        </div>
+
+      </div>
+
+      <div class="useful19__example-slot">
+        <div
+          class="useful19__example"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <span>EXAMPLE</span>
+          <strong>Sales dashboards and reports</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Predictable access patterns -->
+    <section class="useful19__card">
+
+      <div class="useful19__card-heading">
+        <span class="useful19__number">03</span>
+        <span class="useful19__category">ACCESS PATTERN</span>
+      </div>
+
+      <h2>Predictable Data Access</h2>
+
+      <p>
+        Related information is repeatedly retrieved
+        together in a known format.
+      </p>
+
+      <div class="useful19__visual">
+
+        <div
+          class="useful19__document-flow"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <div class="useful19__document">
+            <span>ORDER #1042</span>
+
+            <div>
+              <code>customer</code>
+              <strong>Ali</strong>
+            </div>
+
+            <div>
+              <code>product</code>
+              <strong>Wireless Headphones</strong>
+            </div>
+
+            <div>
+              <code>quantity</code>
+              <strong>2</strong>
+            </div>
+          </div>
+
+          <span class="useful19__locality">
+            Related data stored together
+          </span>
+        </div>
+
+      </div>
+
+      <div class="useful19__example-slot">
+        <div
+          class="useful19__example"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span>EXAMPLE</span>
+          <strong>Order detail pages</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Analytical systems -->
+    <section class="useful19__card">
+
+      <div class="useful19__card-heading">
+        <span class="useful19__number">04</span>
+        <span class="useful19__category">ANALYTICS</span>
+      </div>
+
+      <h2>Analytical Systems</h2>
+
+      <p>
+        Large datasets are frequently grouped,
+        filtered, and summarized for analysis.
+      </p>
+
+      <div class="useful19__visual">
+
+        <div
+          class="useful19__analytics"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <div class="useful19__chart">
+            <div>
+              <span>Electronics</span>
+              <i style="--width: 84%"></i>
+            </div>
+
+            <div>
+              <span>Accessories</span>
+              <i style="--width: 56%"></i>
+            </div>
+
+            <div>
+              <span>Home</span>
+              <i style="--width: 32%"></i>
+            </div>
+          </div>
+
+          <div class="useful19__warehouse">
+            <strong>Star Schema</strong>
+            <small>Fact table + Dimensions</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="useful19__example-slot">
+        <div
+          class="useful19__example"
+          data-step="4"
+          data-animation="fade-in"
+        >
+          <span>EXAMPLE</span>
+          <strong>Data warehouses and BI systems</strong>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="useful19__footer">
+
+    <div
+      class="useful19__conclusion"
+      data-step="4"
+      data-animation="fade-in"
+    >
+      <span>DECISION PRINCIPLE</span>
+
+      <strong>
+        Consider denormalization when measured read benefits
+        justify the additional maintenance costs.
+      </strong>
+    </div>
+
+  </footer>
+
+</article>

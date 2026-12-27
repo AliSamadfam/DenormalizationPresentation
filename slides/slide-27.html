@@ -1,0 +1,245 @@
+<article
+  class="slide measure27"
+  id="slide-27"
+  data-slide-root
+  data-slide-id="27"
+  data-chapter="Practical Implementation &amp; Conclusion"
+>
+  <header class="measure27__header">
+    <span class="measure27__eyebrow">
+      CHAPTER 05 — PRACTICAL IMPLEMENTATION &amp; CONCLUSION
+    </span>
+
+    <h1>Measuring the Results</h1>
+
+    <p>
+      Validate the optimization instead of assuming that simpler queries are faster.
+    </p>
+  </header>
+
+  <div class="measure27__body">
+
+    <!-- Structural comparison -->
+    <section class="measure27__structural">
+
+      <div class="measure27__panel-heading">
+        <span class="measure27__tag">QUERY STRUCTURE</span>
+        <h2>What We Know</h2>
+        <p>Directly observable changes in the example queries.</p>
+      </div>
+
+      <div class="measure27__known-slot">
+
+        <div
+          class="measure27__known"
+          data-step="1"
+          data-animation="fade-in"
+        >
+          <div class="measure27__design-labels">
+            <span>NORMALIZED</span>
+            <span></span>
+            <span>DENORMALIZED</span>
+          </div>
+
+          <div class="measure27__metric">
+            <span class="measure27__metric-label">
+              Tables Referenced
+            </span>
+
+            <div class="measure27__comparison">
+              <strong>2</strong>
+              <b>→</b>
+              <strong>1</strong>
+            </div>
+
+            <div class="measure27__blocks">
+              <div><i></i><i></i></div>
+              <span></span>
+              <div><i></i></div>
+            </div>
+          </div>
+
+          <div class="measure27__metric">
+            <span class="measure27__metric-label">
+              JOINs Required
+            </span>
+
+            <div class="measure27__comparison">
+              <strong>1</strong>
+              <b>→</b>
+              <strong>0</strong>
+            </div>
+
+            <div class="measure27__blocks">
+              <div><i></i></div>
+              <span></span>
+              <div class="measure27__zero">None</div>
+            </div>
+          </div>
+
+          <div class="measure27__known-note">
+            These are structural counts, not measured execution times.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Benchmark results -->
+    <section class="measure27__benchmark">
+
+      <div class="measure27__panel-heading">
+        <span class="measure27__tag">EMPIRICAL VALIDATION</span>
+        <h2>What We Must Measure</h2>
+        <p>Compare the original and modified database designs.</p>
+      </div>
+
+      <div class="measure27__table-slot">
+
+        <div
+          class="measure27__table-wrapper"
+          data-step="2"
+          data-animation="fade-in"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Normalized</th>
+                <th>Denormalized</th>
+                <th>Goal</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Read p95 latency</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-green">Lower</td>
+              </tr>
+
+              <tr>
+                <td>Write p95 latency</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-amber">Within budget</td>
+              </tr>
+
+              <tr>
+                <td>CPU per workload</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-amber">Within budget</td>
+              </tr>
+
+              <tr>
+                <td>Logical reads</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-green">Prefer lower</td>
+              </tr>
+
+              <tr>
+                <td>Storage size</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-amber">Within budget</td>
+              </tr>
+
+              <tr>
+                <td>Consistency errors</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="measure27__goal-green">Zero</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="measure27__pending">
+            <i></i>
+
+            <span>
+              Benchmark not executed — actual measurements are required.
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="measure27__protocol-slot">
+
+        <div
+          class="measure27__protocol"
+          data-step="3"
+          data-animation="fade-in"
+        >
+          <span class="measure27__protocol-title">
+            FAIR BENCHMARK CONDITIONS
+          </span>
+
+          <div class="measure27__conditions">
+            <div>
+              <span>01</span>
+              Same dataset and workload
+            </div>
+
+            <div>
+              <span>02</span>
+              Comparable indexing and hardware
+            </div>
+
+            <div>
+              <span>03</span>
+              Repeated warm and cold cache tests
+            </div>
+
+            <div>
+              <span>04</span>
+              Validate identical query results
+            </div>
+          </div>
+
+          <div class="measure27__tool">
+            <code>EXPLAIN (ANALYZE, BUFFERS)</code>
+            <small>PostgreSQL execution-plan analysis</small>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="measure27__footer">
+
+    <div
+      class="measure27__conclusion"
+      data-step="3"
+      data-animation="fade-in"
+    >
+      <div>
+        <span>EXPECTED BENEFIT</span>
+        <strong>Simpler Read Processing</strong>
+      </div>
+
+      <b class="measure27__divider">≠</b>
+
+      <div>
+        <span>REQUIRED EVIDENCE</span>
+        <strong>Measured Performance Improvement</strong>
+      </div>
+
+      <p>
+        Adopt the change only if measured gains justify
+        the additional write, storage, and maintenance costs.
+      </p>
+    </div>
+
+  </footer>
+
+</article>

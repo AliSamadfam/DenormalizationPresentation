@@ -1,0 +1,550 @@
+/* Slide 19: reserved for future scoped styling. */
+/* Slide 19 — When Is Denormalization Useful? */
+
+#slide-19 {
+  --cyan: #22d3ee;
+  --purple: #a78bfa;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --text: #f1f5f9;
+  --secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #334155;
+  --surface: #111827;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.5vw, 28px);
+  gap: clamp(8px, 1.2vh, 18px);
+}
+
+#slide-19,
+#slide-19 * {
+  box-sizing: border-box;
+}
+
+#slide-19 [hidden] {
+  display: none !important;
+}
+
+/* Header */
+
+#slide-19 .useful19__header {
+  grid-row: 1;
+}
+
+#slide-19 .useful19__eyebrow {
+  color: var(--cyan);
+  font-size: clamp(10px, .8vw, 14px);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+#slide-19 h1 {
+  margin: 5px 0;
+  color: var(--text);
+  font-size: clamp(28px, 2.8vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+#slide-19 p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(12px, 1.05vw, 19px);
+  line-height: 1.35;
+}
+
+/* Four use cases */
+
+#slide-19 .useful19__body {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 18px);
+  min-width: 0;
+  min-height: 0;
+}
+
+#slide-19 .useful19__card {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(10px, 1.15vw, 20px);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cyan);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#slide-19 .useful19__card:has(
+  .useful19__example:not([hidden])
+) {
+  border-top-color: var(--green);
+}
+
+#slide-19 .useful19__card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#slide-19 .useful19__number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(28px, 2.8vw, 48px);
+  aspect-ratio: 1;
+  color: var(--cyan);
+  background: rgba(34, 211, 238, .07);
+  border: 1px solid rgba(34, 211, 238, .25);
+  border-radius: 6px;
+  font: 700 clamp(12px, 1.2vw, 21px) monospace;
+}
+
+#slide-19 .useful19__category {
+  color: var(--muted);
+  font-size: clamp(8px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+#slide-19 h2 {
+  margin: 3px 0;
+  color: var(--text);
+  font-size: clamp(17px, 1.65vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+#slide-19 .useful19__card > p {
+  font-size: clamp(11px, .95vw, 17px);
+}
+
+#slide-19 .useful19__visual {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Read/write workload */
+
+#slide-19 .useful19__workload {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+#slide-19 .useful19__ratio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#slide-19 .useful19__ratio > div {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 4px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+#slide-19 .useful19__ratio strong {
+  color: var(--cyan);
+  font-size: clamp(25px, 2.6vw, 46px);
+  line-height: 1;
+}
+
+#slide-19 .useful19__ratio > div:last-child strong {
+  color: var(--amber);
+}
+
+#slide-19 .useful19__ratio span {
+  color: var(--secondary);
+  font-size: clamp(9px, .8vw, 14px);
+  text-align: center;
+}
+
+#slide-19 .useful19__bar {
+  display: flex;
+  height: clamp(14px, 2.2vh, 24px);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#slide-19 .useful19__reads {
+  width: 90%;
+  background: var(--cyan);
+}
+
+#slide-19 .useful19__writes {
+  width: 10%;
+  background: var(--amber);
+}
+
+#slide-19 .useful19__workload small {
+  color: var(--muted);
+  text-align: center;
+  font-size: clamp(9px, .8vw, 14px);
+}
+
+/* Repeated computations */
+
+#slide-19 .useful19__query-flow {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+#slide-19 .useful19__query,
+#slide-19 .useful19__stored,
+#slide-19 .useful19__reused {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: clamp(8px, 1vw, 16px) 5px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+#slide-19 .useful19__query code {
+  color: var(--amber);
+  font: 600 clamp(10px, .85vw, 15px) monospace;
+  overflow-wrap: anywhere;
+}
+
+#slide-19 .useful19__arrow {
+  color: var(--purple);
+  font-size: clamp(18px, 2vw, 32px);
+  line-height: 1;
+  text-align: center;
+}
+
+#slide-19 .useful19__stored {
+  border-color: rgba(167, 139, 250, .4);
+  background: rgba(167, 139, 250, .06);
+}
+
+#slide-19 .useful19__stored strong {
+  color: var(--purple);
+  font-size: clamp(13px, 1.2vw, 21px);
+}
+
+#slide-19 .useful19__stored code {
+  color: var(--secondary);
+  font: clamp(10px, .85vw, 15px) monospace;
+  overflow-wrap: anywhere;
+}
+
+#slide-19 .useful19__reused {
+  color: var(--green);
+  font-size: clamp(11px, .95vw, 16px);
+}
+
+/* Embedded order */
+
+#slide-19 .useful19__document-flow {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+#slide-19 .useful19__document {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  background: rgba(167, 139, 250, .05);
+  border: 1px solid rgba(167, 139, 250, .35);
+  border-radius: 7px;
+}
+
+#slide-19 .useful19__document > span {
+  color: var(--purple);
+  font-size: clamp(10px, .85vw, 15px);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+#slide-19 .useful19__document > div {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #1e293b;
+}
+
+#slide-19 .useful19__document code {
+  color: var(--muted);
+  font: clamp(9px, .8vw, 14px) monospace;
+}
+
+#slide-19 .useful19__document strong {
+  color: var(--text);
+  font-size: clamp(11px, 1vw, 17px);
+  overflow-wrap: anywhere;
+}
+
+#slide-19 .useful19__locality {
+  color: var(--green);
+  font-size: clamp(10px, .9vw, 16px);
+  text-align: center;
+}
+
+/* Analytical workload */
+
+#slide-19 .useful19__analytics {
+  display: grid;
+  gap: 15px;
+}
+
+#slide-19 .useful19__chart {
+  display: grid;
+  gap: 12px;
+}
+
+#slide-19 .useful19__chart > div {
+  display: grid;
+  gap: 5px;
+}
+
+#slide-19 .useful19__chart span {
+  color: var(--secondary);
+  font-size: clamp(10px, .9vw, 16px);
+}
+
+#slide-19 .useful19__chart i {
+  display: block;
+  width: var(--width);
+  height: clamp(10px, 1.7vh, 18px);
+  background: var(--purple);
+  border-radius: 3px;
+  transform-origin: left center;
+}
+
+#slide-19 .useful19__analytics:not([hidden])
+.useful19__chart i {
+  animation: useful19-grow 500ms ease-out both;
+}
+
+@keyframes useful19-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+#slide-19 .useful19__warehouse {
+  display: grid;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px solid rgba(167, 139, 250, .3);
+  border-radius: 6px;
+  background: rgba(167, 139, 250, .05);
+  text-align: center;
+}
+
+#slide-19 .useful19__warehouse strong {
+  color: var(--purple);
+  font-size: clamp(13px, 1.2vw, 21px);
+}
+
+#slide-19 .useful19__warehouse small {
+  color: var(--muted);
+  font-size: clamp(10px, .85vw, 15px);
+}
+
+/* Example slots */
+
+#slide-19 .useful19__example-slot {
+  min-height: clamp(48px, 8vh, 80px);
+  display: flex;
+  align-items: end;
+}
+
+#slide-19 .useful19__example {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 8px;
+  background: rgba(52, 211, 153, .05);
+  border: 1px solid rgba(52, 211, 153, .25);
+  border-radius: 6px;
+}
+
+#slide-19 .useful19__example span {
+  color: var(--green);
+  font-size: clamp(9px, .7vw, 12px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+#slide-19 .useful19__example strong {
+  color: var(--secondary);
+  font-size: clamp(11px, 1vw, 18px);
+  line-height: 1.25;
+}
+
+/* Conclusion */
+
+#slide-19 .useful19__footer {
+  grid-row: 3;
+  min-height: clamp(48px, 7vh, 80px);
+}
+
+#slide-19 .useful19__conclusion {
+  display: grid;
+  gap: 5px;
+  padding: clamp(8px, 1vw, 16px);
+  background: rgba(52, 211, 153, .045);
+  border: 1px solid rgba(52, 211, 153, .25);
+  border-left: 3px solid var(--green);
+  border-radius: 7px;
+}
+
+#slide-19 .useful19__conclusion span {
+  color: var(--green);
+  font-size: clamp(9px, .75vw, 13px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+#slide-19 .useful19__conclusion strong {
+  color: var(--text);
+  font-size: clamp(13px, 1.3vw, 23px);
+  line-height: 1.25;
+}
+
+@media (max-height: 800px) {
+  #slide-19 {
+    padding: 10px 14px;
+    gap: 7px;
+  }
+
+  #slide-19 .useful19__card {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+
+  #slide-19 .useful19__workload,
+  #slide-19 .useful19__analytics {
+    gap: 9px;
+  }
+
+  #slide-19 .useful19__chart {
+    gap: 8px;
+  }
+
+  #slide-19 .useful19__document {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  #slide-19 .useful19__document > div {
+    padding: 5px;
+  }
+
+  #slide-19 .useful19__example-slot {
+    min-height: 48px;
+  }
+
+  #slide-19 .useful19__conclusion {
+    padding: 7px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #slide-19 * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Slide 19 — Final layout fix */
+
+#slide-19 .useful19__card {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  padding: 8px 10px;
+  gap: 5px;
+}
+
+#slide-19 .useful19__visual {
+  align-items: center;
+  min-height: 0;
+}
+
+#slide-19 .useful19__query-flow {
+  gap: 4px;
+}
+
+#slide-19 .useful19__query,
+#slide-19 .useful19__stored,
+#slide-19 .useful19__reused {
+  padding: 5px 6px;
+  gap: 3px;
+}
+
+#slide-19 .useful19__arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#slide-19 .useful19__document-flow {
+  gap: 5px;
+}
+
+#slide-19 .useful19__document {
+  padding: 6px;
+  gap: 4px;
+}
+
+#slide-19 .useful19__document > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+}
+
+#slide-19 .useful19__document strong {
+  text-align: right;
+}
+
+#slide-19 .useful19__analytics {
+  gap: 7px;
+}
+
+#slide-19 .useful19__chart {
+  gap: 6px;
+}
+
+#slide-19 .useful19__chart > div {
+  gap: 3px;
+}
+
+#slide-19 .useful19__chart i {
+  height: 9px;
+}
+
+#slide-19 .useful19__warehouse {
+  padding: 5px 6px;
+  gap: 3px;
+}
+
+#slide-19 .useful19__example-slot {
+  min-height: 44px;
+}
+
+#slide-19 .useful19__example {
+  padding: 6px 8px;
+  gap: 3px;
+}
