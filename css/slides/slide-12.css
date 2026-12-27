@@ -688,3 +688,94 @@
     transition: none !important;
   }
 }
+/* Slide 12 — Layout and Overflow Fix */
+
+#slide-12 {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: stretch;
+
+  overflow: hidden;
+}
+
+#slide-12 .agg12__header,
+#slide-12 .agg12__body,
+#slide-12 .agg12__footer {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+#slide-12 .agg12__body {
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(100px, 0.35fr)
+    minmax(0, 1fr);
+
+  gap: clamp(12px, 1.5vw, 24px);
+  min-height: 0;
+  align-items: stretch;
+}
+
+#slide-12 .agg12__panel {
+  justify-content: flex-start;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#slide-12 .agg12__sql-slot {
+  min-height: 0;
+  width: 100%;
+}
+
+#slide-12 .agg12__sql {
+  width: 100%;
+  max-width: 100%;
+}
+
+#slide-12 .agg12__sql pre {
+  font-size: clamp(10px, 0.85vw, 15px);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#slide-12 .agg12__stats {
+  width: 100%;
+  min-width: 0;
+}
+
+#slide-12 .agg12__footer {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+#slide-12 .agg12__explanation {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+  #slide-12 .agg12__body {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  #slide-12 .agg12__calculation {
+    min-height: 100px;
+  }
+}
+/* Step 3 & 4 — Free space for maintenance and conclusion */
+
+#slide-12:has(.agg12__marker--update:not([hidden]))
+.agg12__source > .agg12__sql-slot,
+
+#slide-12:has(.agg12__marker--update:not([hidden]))
+.agg12__summary > .agg12__sql-slot {
+  display: none !important;
+}
